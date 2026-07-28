@@ -1,0 +1,2045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmary Data Store — Buy Data Bundles in Ghana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<style>
+:root {
+  --mtn: #FFCC00; --mtn-dark: #b38900;
+  --telecel: #E2001A; --telecel-dark: #9e0012;
+  --airteltigo: #E40052; --airteltigo-dark: #9e003a;
+  --bg: #0a0a0f; --bg2: #12121a; --bg3: #1a1a26;
+  --card: #16161f; --border: rgba(255,255,255,0.08); --border2: rgba(255,255,255,0.14);
+  --text: #f0f0f5; --muted: #8888a0; --accent: #6c63ff; --accent2: #a78bfa;
+  --success: #22c55e; --warning: #f59e0b; --danger: #ef4444;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  background:rgba(10,10,15,0.95); backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 2rem; height:64px; gap:1rem;
+}
+.logo { font-family:'Syne',sans-serif; font-weight:800; font-size:1.3rem; letter-spacing:-0.5px; white-space:nowrap; }
+.logo span { color:var(--accent2); }
+.nav-links { display:flex; gap:4px; align-items:center; flex-wrap:wrap; }
+.nav-btn {
+  background:none; border:none; color:var(--muted); font-family:'DM Sans',sans-serif;
+  font-size:0.85rem; padding:7px 13px; border-radius:8px; cursor:pointer; transition:all 0.2s;
+}
+.nav-btn:hover, .nav-btn.active { background:var(--bg3); color:var(--text); }
+.nav-btn.active { color:var(--accent2); }
+.nav-right { display:flex; gap:8px; align-items:center; flex-shrink:0; }
+.btn-primary { background:var(--accent); color:#fff; border:none; padding:8px 18px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.85rem; font-weight:500; cursor:pointer; transition:all 0.2s; }
+.btn-primary:hover { background:#5752e0; transform:translateY(-1px); }
+.btn-outline { background:none; border:1px solid var(--border2); color:var(--text); padding:8px 18px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.85rem; cursor:pointer; transition:all 0.2s; }
+.btn-outline:hover { border-color:var(--accent2); color:var(--accent2); }
+.btn-danger { background:var(--danger); color:#fff; border:none; padding:8px 18px; border-radius:8px; font-size:0.85rem; cursor:pointer; font-family:'DM Sans',sans-serif; }
+
+/* PAGES */
+.page { display:none; padding-top:64px; min-height:100vh; }
+.page.active { display:block; }
+
+/* HERO */
+.hero { padding:5rem 2rem 3rem; max-width:1100px; margin:0 auto; text-align:center; }
+.hero-badge { display:inline-flex; align-items:center; gap:6px; background:rgba(108,99,255,0.12); border:1px solid rgba(108,99,255,0.3); color:var(--accent2); font-size:0.8rem; font-weight:500; padding:5px 14px; border-radius:100px; margin-bottom:1.5rem; }
+.hero h1 { font-family:'Syne',sans-serif; font-size:clamp(1.7rem,5vw,2.8rem); font-weight:800; line-height:1.1; letter-spacing:-1px; margin-bottom:1rem; }
+.hero h1 em { font-style:normal; color:var(--accent2); }
+.hero p { font-size:1.05rem; color:var(--muted); max-width:520px; margin:0 auto 2.5rem; line-height:1.7; }
+.hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.btn-lg { padding:12px 28px; font-size:0.97rem; border-radius:10px; font-weight:600; }
+
+/* NETWORKS */
+.networks-section { padding:2rem 2rem 4rem; max-width:1100px; margin:0 auto; }
+.section-title { font-family:'Syne',sans-serif; font-size:1.4rem; font-weight:700; margin-bottom:0.3rem; }
+.section-sub { color:var(--muted); font-size:0.9rem; margin-bottom:2rem; }
+.networks-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:1.5rem; }
+.network-card { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; transition:all 0.25s; }
+.network-card:hover { border-color:var(--border2); transform:translateY(-3px); box-shadow:0 12px 40px rgba(0,0,0,0.4); }
+.network-header { padding:1.5rem; display:flex; align-items:center; gap:1rem; border-bottom:1px solid var(--border); }
+.network-logo { width:52px; height:52px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-family:'Syne',sans-serif; font-weight:800; font-size:0.85rem; letter-spacing:-0.5px; }
+.mtn-logo { background:var(--mtn); color:#000; }
+.telecel-logo { background:var(--telecel); color:#fff; }
+.airteltigo-logo { background:var(--airteltigo); color:#fff; }
+.network-info h3 { font-family:'Syne',sans-serif; font-weight:700; font-size:1.05rem; }
+.network-info p { color:var(--muted); font-size:0.8rem; margin-top:2px; }
+.network-badge { margin-left:auto; font-size:0.7rem; font-weight:600; padding:4px 10px; border-radius:100px; }
+.badge-mtn { background:rgba(255,204,0,0.15); color:var(--mtn); }
+.badge-telecel { background:rgba(226,0,26,0.15); color:#ff6b7a; }
+.badge-airteltigo { background:rgba(228,0,82,0.15); color:#ff6ba8; }
+.bundle-list { padding:1rem; display:flex; flex-direction:column; gap:0.5rem; }
+.bundle-item { display:flex; align-items:center; justify-content:space-between; padding:0.75rem 1rem; border-radius:10px; border:1px solid var(--border); transition:all 0.15s; cursor:pointer; background:var(--bg2); }
+.bundle-item:hover { border-color:var(--accent); background:rgba(108,99,255,0.06); }
+.bundle-data { font-weight:600; font-size:0.92rem; }
+.bundle-validity { font-size:0.75rem; color:var(--muted); margin-top:1px; }
+.bundle-price { font-family:'Syne',sans-serif; font-weight:700; font-size:0.97rem; color:var(--accent2); }
+
+/* MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.75); z-index:200; align-items:center; justify-content:center; padding:1rem; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--bg2); border:1px solid var(--border2); border-radius:20px; width:100%; max-width:460px; padding:2rem; position:relative; animation:slideUp 0.25s ease; max-height:90vh; overflow-y:auto; }
+@keyframes slideUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+.modal-close { position:absolute; top:1rem; right:1rem; background:var(--bg3); border:none; color:var(--muted); width:32px; height:32px; border-radius:8px; cursor:pointer; font-size:1.1rem; display:flex; align-items:center; justify-content:center; }
+.modal h2 { font-family:'Syne',sans-serif; font-weight:700; margin-bottom:0.3rem; font-size:1.3rem; }
+.modal-sub { color:var(--muted); font-size:0.85rem; margin-bottom:1.5rem; }
+.form-group { margin-bottom:1rem; }
+.form-group label { display:block; font-size:0.8rem; font-weight:500; color:var(--muted); margin-bottom:5px; }
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; background:var(--bg3); border:1px solid var(--border2); color:var(--text);
+  padding:10px 14px; border-radius:10px; font-family:'DM Sans',sans-serif; font-size:0.9rem; outline:none; transition:border 0.2s;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--accent); }
+.form-group select option { background:var(--bg3); }
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+.order-summary { background:var(--bg3); border:1px solid var(--border); border-radius:12px; padding:1rem; margin:1.2rem 0; }
+.order-row { display:flex; justify-content:space-between; font-size:0.88rem; padding:3px 0; }
+.order-row.total { font-weight:600; font-size:1rem; border-top:1px solid var(--border); margin-top:8px; padding-top:10px; }
+.order-row .label { color:var(--muted); }
+.order-row .val { color:var(--text); }
+.order-row.total .val { color:var(--accent2); font-family:'Syne',sans-serif; }
+.btn-full { width:100%; padding:12px; font-size:0.97rem; border-radius:10px; border:none; cursor:pointer; font-family:'DM Sans',sans-serif; font-weight:600; margin-top:0.5rem; }
+.btn-buy { background:var(--accent); color:#fff; transition:all 0.2s; }
+.btn-buy:hover { background:#5752e0; }
+.btn-success { background:var(--success); color:#fff; }
+.btn-warning { background:var(--warning); color:#000; }
+
+/* AGENT SHOP */
+.shop-container { max-width:1100px; margin:0 auto; padding:3rem 2rem; }
+.shop-header { margin-bottom:2rem; }
+.shop-header h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:1.9rem; }
+.shop-header p { color:var(--muted); margin-top:0.4rem; }
+.agent-info-bar { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:1rem 1.5rem; display:flex; align-items:center; gap:1rem; margin-bottom:2rem; flex-wrap:wrap; }
+.agent-avatar { width:44px; height:44px; border-radius:50%; background:rgba(108,99,255,0.2); display:flex; align-items:center; justify-content:center; font-weight:700; color:var(--accent2); font-size:1rem; }
+.agent-name { font-weight:600; font-size:0.95rem; }
+.agent-email { color:var(--muted); font-size:0.78rem; }
+.agent-badge { margin-left:auto; background:rgba(34,197,94,0.15); color:#4ade80; font-size:0.72rem; font-weight:600; padding:4px 12px; border-radius:100px; }
+.agent-link-bar { background:rgba(108,99,255,0.08); border:1px solid rgba(108,99,255,0.2); border-radius:10px; padding:0.75rem 1rem; margin-bottom:1.5rem; display:flex; align-items:center; gap:0.75rem; flex-wrap:wrap; }
+.agent-link-bar span { font-size:0.8rem; color:var(--muted); }
+.agent-link-val { font-size:0.82rem; color:var(--accent2); font-family:monospace; word-break:break-all; flex:1; }
+.btn-copy { background:var(--bg3); border:1px solid var(--border2); color:var(--text); padding:5px 12px; border-radius:7px; font-size:0.78rem; cursor:pointer; font-family:'DM Sans',sans-serif; white-space:nowrap; }
+.network-tabs { display:flex; gap:8px; margin-bottom:1.5rem; flex-wrap:wrap; }
+.tab-btn { background:var(--bg3); border:1px solid var(--border); color:var(--muted); padding:8px 18px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.85rem; cursor:pointer; transition:all 0.2s; font-weight:500; }
+.tab-btn:hover { border-color:var(--border2); color:var(--text); }
+.tab-btn.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+.bundles-table { width:100%; border-collapse:collapse; }
+.bundles-table th { text-align:left; font-size:0.75rem; font-weight:600; color:var(--muted); padding:8px 12px; border-bottom:1px solid var(--border); text-transform:uppercase; letter-spacing:0.5px; }
+.bundles-table td { padding:12px; border-bottom:1px solid var(--border); font-size:0.88rem; }
+.bundles-table tr:hover td { background:rgba(255,255,255,0.02); }
+.bundles-table tr:last-child td { border-bottom:none; }
+.btn-sm { padding:6px 12px; font-size:0.8rem; border-radius:7px; border:1px solid var(--accent); color:var(--accent2); background:rgba(108,99,255,0.1); cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+.btn-sm:hover { background:var(--accent); color:#fff; }
+.btn-sm-danger { padding:6px 12px; font-size:0.8rem; border-radius:7px; border:1px solid var(--danger); color:#f87171; background:rgba(239,68,68,0.1); cursor:pointer; font-family:'DM Sans',sans-serif; transition:all 0.2s; margin-left:4px; }
+.btn-sm-danger:hover { background:var(--danger); color:#fff; }
+
+/* DASHBOARD */
+.dashboard { max-width:1100px; margin:0 auto; padding:3rem 2rem; }
+.dash-header { margin-bottom:2rem; }
+.dash-header h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:1.9rem; }
+.stats-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:1rem; margin-bottom:2rem; }
+.stat-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.25rem; position:relative; overflow:hidden; }
+.stat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:var(--accent); }
+.stat-card.green::before { background:var(--success); }
+.stat-card.amber::before { background:var(--warning); }
+.stat-card.red::before { background:var(--danger); }
+.stat-card.purple::before { background:var(--accent2); }
+.stat-label { font-size:0.75rem; font-weight:500; color:var(--muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:0.5rem; }
+.stat-value { font-family:'Syne',sans-serif; font-size:1.8rem; font-weight:800; line-height:1; }
+.stat-sub { font-size:0.72rem; color:var(--muted); margin-top:0.3rem; }
+.orders-section { margin-bottom:2rem; }
+.orders-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; flex-wrap:wrap; gap:0.5rem; }
+.orders-header h2 { font-family:'Syne',sans-serif; font-weight:700; font-size:1.2rem; }
+.filter-tabs { display:flex; gap:6px; flex-wrap:wrap; }
+.filter-tab { background:var(--bg3); border:1px solid var(--border); color:var(--muted); padding:5px 12px; border-radius:6px; font-size:0.78rem; cursor:pointer; transition:all 0.2s; }
+.filter-tab.active { background:rgba(108,99,255,0.15); border-color:var(--accent); color:var(--accent2); }
+.orders-table-wrap { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:auto; }
+.orders-table { width:100%; border-collapse:collapse; min-width:600px; }
+.orders-table th { text-align:left; font-size:0.72rem; font-weight:600; color:var(--muted); padding:10px 16px; border-bottom:1px solid var(--border); text-transform:uppercase; letter-spacing:0.5px; background:var(--bg2); }
+.orders-table td { padding:11px 16px; border-bottom:1px solid var(--border); font-size:0.85rem; }
+.orders-table tbody tr:last-child td { border-bottom:none; }
+.orders-table tbody tr:hover td { background:rgba(255,255,255,0.02); }
+.status-pill { font-size:0.7rem; font-weight:600; padding:3px 10px; border-radius:100px; display:inline-block; }
+.status-processing { background:rgba(245,158,11,0.15); color:#fbbf24; }
+.status-completed { background:rgba(34,197,94,0.15); color:#4ade80; }
+.status-failed { background:rgba(239,68,68,0.15); color:#f87171; }
+.network-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-right:5px; vertical-align:middle; }
+.dot-mtn { background:var(--mtn); }
+.dot-telecel { background:var(--telecel); }
+.dot-airteltigo { background:var(--airteltigo); }
+
+/* TOAST */
+.toast { position:fixed; bottom:2rem; right:2rem; background:var(--bg2); border:1px solid var(--border2); border-radius:12px; padding:1rem 1.5rem; font-size:0.85rem; z-index:9999; max-width:320px; display:none; box-shadow:0 8px 32px rgba(0,0,0,0.5); animation:slideUp 0.25s ease; }
+.toast.show { display:block; }
+.toast-title { font-weight:600; margin-bottom:2px; }
+.toast-success .toast-title { color:var(--success); }
+.toast-error .toast-title { color:var(--danger); }
+.toast-info .toast-title { color:var(--accent2); }
+.toast p { color:var(--muted); font-size:0.8rem; }
+
+/* LOGIN / REGISTER */
+.login-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:300; align-items:center; justify-content:center; padding:1rem; }
+.login-overlay.open { display:flex; }
+.login-card { background:var(--bg2); border:1px solid var(--border2); border-radius:20px; width:100%; max-width:420px; padding:2rem; animation:slideUp 0.25s ease; max-height:90vh; overflow-y:auto; position:relative; }
+.login-card h2 { font-family:'Syne',sans-serif; font-weight:700; margin-bottom:0.3rem; }
+.login-card p { color:var(--muted); font-size:0.85rem; margin-bottom:1.5rem; }
+.google-btn { width:100%; background:#fff; color:#1a1a1a; border:none; padding:11px 20px; border-radius:10px; font-size:0.9rem; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; font-family:'DM Sans',sans-serif; transition:all 0.2s; }
+.google-btn:hover { background:#f0f0f0; }
+.or-divider { text-align:center; color:var(--muted); font-size:0.78rem; margin:1rem 0; position:relative; }
+.or-divider::before, .or-divider::after { content:''; position:absolute; top:50%; width:42%; height:1px; background:var(--border); }
+.or-divider::before { left:0; }
+.or-divider::after { right:0; }
+.agents-count { background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:0.75rem 1rem; margin-bottom:1rem; display:flex; align-items:center; justify-content:space-between; }
+.agents-count span:first-child { font-size:0.8rem; color:var(--muted); }
+.agents-count strong { color:var(--success); font-size:0.88rem; }
+.pay-notice { background:rgba(108,99,255,0.1); border:1px solid rgba(108,99,255,0.25); border-radius:10px; padding:0.75rem 1rem; margin-bottom:1rem; font-size:0.82rem; color:var(--accent2); }
+
+/* ADMIN */
+.admin-container { max-width:1100px; margin:0 auto; padding:3rem 2rem; }
+.admin-header { margin-bottom:2rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; }
+.admin-header h1 { font-family:'Syne',sans-serif; font-weight:800; font-size:1.9rem; }
+.admin-tabs { display:flex; gap:8px; margin-bottom:2rem; flex-wrap:wrap; }
+.admin-tab { background:var(--bg3); border:1px solid var(--border); color:var(--muted); padding:9px 20px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.85rem; cursor:pointer; transition:all 0.2s; font-weight:500; }
+.admin-tab.active { background:var(--accent); border-color:var(--accent); color:#fff; }
+.admin-section { display:none; }
+.admin-section.active { display:block; }
+.admin-table { width:100%; border-collapse:collapse; }
+.admin-table th { text-align:left; font-size:0.73rem; font-weight:600; color:var(--muted); padding:8px 12px; border-bottom:1px solid var(--border); text-transform:uppercase; }
+.admin-table td { padding:11px 12px; border-bottom:1px solid var(--border); font-size:0.85rem; }
+.admin-table tr:last-child td { border-bottom:none; }
+.admin-table tr:hover td { background:rgba(255,255,255,0.02); }
+.card-wrap { background:var(--card); border:1px solid var(--border); border-radius:14px; overflow:hidden; margin-bottom:2rem; }
+.card-head { padding:1rem 1.5rem; border-bottom:1px solid var(--border); font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; }
+.price-input-row { display:flex; align-items:center; gap:0.75rem; }
+.price-input-row input { flex:1; background:var(--bg3); border:1px solid var(--border2); color:var(--text); padding:8px 12px; border-radius:8px; font-family:'DM Sans',sans-serif; font-size:0.88rem; outline:none; }
+.price-input-row input:focus { border-color:var(--accent); }
+.agent-login-card { background:var(--bg2); border:1px solid var(--border2); border-radius:20px; width:100%; max-width:360px; padding:2rem; animation:slideUp 0.25s ease; position:relative; }
+
+/* CUSTOMER AGENT PAGE */
+.cust-container { max-width:1000px; margin:0 auto; padding:3rem 2rem; }
+.cust-banner { background:linear-gradient(135deg,rgba(108,99,255,0.2),rgba(167,139,250,0.1)); border:1px solid rgba(108,99,255,0.25); border-radius:16px; padding:1.5rem; margin-bottom:2rem; text-align:center; }
+.cust-banner h2 { font-family:'Syne',sans-serif; font-weight:800; font-size:1.6rem; margin-bottom:0.4rem; }
+.cust-banner p { color:var(--muted); font-size:0.9rem; }
+
+/* VOUCHER SECTION */
+.voucher-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem; margin-top:1.5rem; }
+.voucher-card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:1.5rem; text-align:center; transition:all 0.2s; cursor:pointer; }
+.voucher-card:hover { border-color:var(--accent2); transform:translateY(-2px); }
+.voucher-icon { font-size:2.5rem; margin-bottom:0.75rem; }
+.voucher-title { font-family:'Syne',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.3rem; }
+.voucher-sub { color:var(--muted); font-size:0.8rem; margin-bottom:1rem; }
+.voucher-price { font-family:'Syne',sans-serif; font-weight:800; font-size:1.4rem; color:var(--accent2); margin-bottom:1rem; }
+
+/* AFA SECTION */
+.afa-card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:2rem; max-width:600px; margin:0 auto; }
+.afa-card h2 { font-family:'Syne',sans-serif; font-weight:800; margin-bottom:0.4rem; }
+.afa-card p { color:var(--muted); font-size:0.88rem; margin-bottom:1.5rem; }
+
+/* SECTION DIVIDER */
+.sec-divider { border-top:1px solid var(--border); margin:2.5rem 0; }
+.sec-heading { font-family:'Syne',sans-serif; font-weight:700; font-size:1.2rem; margin-bottom:0.4rem; }
+.sec-sub { color:var(--muted); font-size:0.85rem; margin-bottom:1.5rem; }
+
+footer { border-top:1px solid var(--border); padding:2rem; text-align:center; color:var(--muted); font-size:0.8rem; margin-top:4rem; }
+
+/* ADMIN LOGIN */
+#admin-login-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:400; align-items:center; justify-content:center; }
+#admin-login-overlay.open { display:flex; }
+
+@media (max-width:640px) {
+  nav { padding:0 1rem; height:auto; padding-top:8px; padding-bottom:8px; flex-wrap:wrap; gap:6px; }
+  .nav-links { gap:2px; }
+  .nav-btn { font-size:0.78rem; padding:6px 9px; }
+  .hero { padding:4rem 1rem 2rem; }
+  .networks-section, .shop-container, .dashboard, .admin-container, .cust-container { padding:2rem 1rem; }
+  .form-row { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Emmary<span>Data</span></div>
+  <div class="nav-links" id="main-nav-links">
+    <button class="nav-btn active" onclick="showPage('home')">Buy Data</button>
+    <button class="nav-btn" onclick="showPage('vouchers')">Vouchers</button>
+    <button class="nav-btn" onclick="showPage('afa')">AFA Reg</button>
+    <button class="nav-btn" onclick="requireLogin('agent-shop')">Agent Shop</button>
+    <button class="nav-btn" onclick="requireLogin('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-right" id="nav-right">
+    <button class="btn-outline" onclick="openAdminLogin()" style="font-size:0.75rem;padding:6px 12px;">Admin</button>
+    <button class="btn-outline" onclick="openLogin('login')">Log in</button>
+    <button class="btn-primary" onclick="openLogin('register')">Be an Agent</button>
+  </div>
+</nav>
+
+<!-- ======== HOME PAGE ======== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">⚡ Your One-Stop Data Hub — Anytime, Anywhere</div>
+    <h1>Fast, Affordable, Reliable<br><em>Data Bundles</em> at your doorstep</h1>
+    <p>Get the best data deals on MTN, Telecel, and AirtelTigo. Fast, reliable, and delivered to your phone in seconds.</p>
+    <div class="hero-actions">
+      <button class="btn-primary btn-lg" onclick="document.getElementById('networks-section').scrollIntoView({behavior:'smooth'})">Shop Bundles</button>
+      <button class="btn-outline btn-lg" onclick="openLogin('register')">Become an Agent</button>
+    </div>
+  </div>
+
+  <div class="networks-section" id="networks-section">
+    <div class="section-title">Select a Network</div>
+    <div class="section-sub">Tap any bundle to purchase instantly</div>
+    <div class="networks-grid" id="home-networks-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+  <footer>&copy; 2025 Emmary Data Store &nbsp;|&nbsp; Support: 0550637149</footer>
+</div>
+
+<!-- ======== VOUCHERS PAGE ======== -->
+<div class="page" id="page-vouchers">
+  <div class="cust-container">
+    <div class="dash-header">
+      <h1>Exam Vouchers</h1>
+      <p style="color:var(--muted);margin-top:0.3rem;">Purchase BECE and WASSCE result checker pins instantly</p>
+    </div>
+    <div class="voucher-grid">
+      <div class="voucher-card" onclick="openVoucherBuy('BECE')">
+        <div class="voucher-icon">📋</div>
+        <div class="voucher-title">BECE Checker</div>
+        <div class="voucher-sub">Basic Education Certificate Examination result checker pin</div>
+        <div class="voucher-price" id="bece-price-display">GH₵ 15.00</div>
+        <button class="btn-primary" style="width:100%">Buy BECE Checker</button>
+      </div>
+      <div class="voucher-card" onclick="openVoucherBuy('WASSCE')">
+        <div class="voucher-icon">🎓</div>
+        <div class="voucher-title">WASSCE Checker</div>
+        <div class="voucher-sub">West African Senior School Certificate Examination result checker pin</div>
+        <div class="voucher-price" id="wassce-price-display">GH₵ 20.00</div>
+        <button class="btn-primary" style="width:100%">Buy WASSCE Checker</button>
+      </div>
+    </div>
+  </div>
+  <footer>&copy; 2025 Emmary Data Store &nbsp;|&nbsp; Support: 0550637149</footer>
+</div>
+
+<!-- ======== AFA REGISTRATION PAGE ======== -->
+<div class="page" id="page-afa">
+  <div class="cust-container">
+    <div class="dash-header">
+      <h1>AFA Registration</h1>
+      <p style="color:var(--muted);margin-top:0.3rem;">Register for the Agriculture for Food and Jobs programme</p>
+    </div>
+    <div class="afa-card">
+      <h2>AFA Registration Form</h2>
+      <p>Fill in your details below. A registration fee applies upon submission.</p>
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="afa-fullname" placeholder="Enter your full name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date of Birth *</label>
+          <input type="date" id="afa-dob">
+        </div>
+        <div class="form-group">
+          <label>Hometown *</label>
+          <input type="text" id="afa-hometown" placeholder="Your hometown">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Occupation *</label>
+        <input type="text" id="afa-occupation" placeholder="e.g. Farmer, Student">
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="afa-phone" placeholder="0244000000" maxlength="10">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>ID Type *</label>
+          <select id="afa-idtype">
+            <option value="">Select ID type</option>
+            <option>Ghana Card</option>
+            <option>Voter's ID</option>
+            <option>Passport</option>
+            <option>SSNIT</option>
+            <option>Driver's License</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Card Number *</label>
+          <input type="text" id="afa-cardnum" placeholder="ID card number">
+        </div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:0.9rem;margin-bottom:1rem;font-size:0.85rem;">
+        <span style="color:var(--muted)">Registration Fee: </span>
+        <strong style="color:var(--accent2)" id="afa-fee-display">GH₵ 20.00</strong>
+        <span style="color:var(--muted);font-size:0.78rem;margin-left:8px;">(Agents pay GH₵ <span id="afa-agent-fee-display">17</span>)</span>
+      </div>
+      <button class="btn-full btn-buy" onclick="submitAFA()">Register & Pay</button>
+    </div>
+  </div>
+  <footer>&copy; 2025 Emmary Data Store &nbsp;|&nbsp; Support: 0550637149</footer>
+</div>
+
+<!-- ======== AGENT SHOP PAGE ======== -->
+<div class="page" id="page-agent-shop">
+  <div class="shop-container">
+    <div class="shop-header">
+      <h1>Agent Shop</h1>
+      <p>Set your own selling prices and manage your bundles</p>
+    </div>
+
+    <div class="agent-info-bar" id="agent-info-bar">
+      <div class="agent-avatar" id="agent-avatar">AG</div>
+      <div>
+        <div class="agent-name" id="agent-name-display">Agent Name</div>
+        <div class="agent-email" id="agent-email-display">agent@gmail.com</div>
+      </div>
+      <span class="agent-badge">✓ Active Agent</span>
+    </div>
+
+    <div class="agent-link-bar">
+      <span>Your store link:</span>
+      <span class="agent-link-val" id="agent-link-val">—</span>
+      <button class="btn-copy" onclick="copyAgentLink()">Copy Link</button>
+    </div>
+
+    <div class="network-tabs">
+      <button class="tab-btn active" onclick="switchShopTab('MTN',this)">MTN</button>
+      <button class="tab-btn" onclick="switchShopTab('Telecel',this)">Telecel</button>
+      <button class="tab-btn" onclick="switchShopTab('AirtelTigo',this)">AirtelTigo</button>
+    </div>
+
+    <div class="card-wrap">
+      <table class="bundles-table">
+        <thead>
+          <tr>
+            <th>Bundle</th>
+            <th>Validity</th>
+            <th>Admin Price</th>
+            <th>Your Selling Price</th>
+            <th>Your Commission</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="shop-table-body"></tbody>
+      </table>
+    </div>
+
+    <!-- AFA & Vouchers for agent -->
+    <div class="sec-divider"></div>
+    <div class="sec-heading">AFA Registration</div>
+    <div class="sec-sub">Register customers for AFA at discounted agent rate</div>
+    <div class="card-wrap" style="padding:1rem 1.5rem;">
+      <p style="font-size:0.88rem;color:var(--muted)">Agent AFA fee: <strong style="color:var(--accent2)">GH₵ <span id="agent-afa-fee">17</span></strong> &nbsp;|&nbsp; Customer fee: GH₵ <span id="agent-cust-afa-fee">20</span> &nbsp;|&nbsp; Commission: <strong style="color:var(--success)">GH₵ <span id="agent-afa-commission">3</span></strong></p>
+      <button class="btn-sm" style="margin-top:1rem" onclick="showPage('afa')">Register a Customer</button>
+    </div>
+
+    <div class="sec-divider"></div>
+    <div class="sec-heading">Vouchers</div>
+    <div class="sec-sub">Help customers purchase exam checker pins</div>
+    <div class="card-wrap" style="padding:1rem 1.5rem;">
+      <p style="font-size:0.88rem;color:var(--muted)">BECE: <strong style="color:var(--accent2)">GH₵ <span id="agent-bece">15</span></strong> &nbsp;|&nbsp; WASSCE: <strong style="color:var(--accent2)">GH₵ <span id="agent-wassce">20</span></strong></p>
+      <button class="btn-sm" style="margin-top:1rem" onclick="showPage('vouchers')">Go to Vouchers</button>
+    </div>
+  </div>
+  <footer>&copy; 2025 Emmary Data Store &nbsp;|&nbsp; Agent Portal &nbsp;|&nbsp; Support: 0550637149</footer>
+</div>
+
+<!-- ======== DASHBOARD PAGE ======== -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard">
+    <div class="dash-header">
+      <h1>Dashboard</h1>
+      <p style="color:var(--muted);margin-top:0.3rem;">Track your orders, commissions, and transactions</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card green">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value" id="stat-completed">0</div>
+        <div class="stat-sub">orders fulfilled</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-label">Processing</div>
+        <div class="stat-value" id="stat-processing">0</div>
+        <div class="stat-sub">in progress</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">Failed</div>
+        <div class="stat-value" id="stat-failed">0</div>
+        <div class="stat-sub">needs attention</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Sales</div>
+        <div class="stat-value" id="stat-total">GH₵ 0</div>
+        <div class="stat-sub">all time</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">My Commission</div>
+        <div class="stat-value" id="stat-commission">GH₵ 0</div>
+        <div class="stat-sub">total earned</div>
+      </div>
+    </div>
+
+    <div class="orders-section">
+      <div class="orders-header">
+        <h2>Order History</h2>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterOrders('all',this)">All</button>
+          <button class="filter-tab" onclick="filterOrders('processing',this)">Processing</button>
+          <button class="filter-tab" onclick="filterOrders('completed',this)">Completed</button>
+          <button class="filter-tab" onclick="filterOrders('failed',this)">Failed</button>
+        </div>
+      </div>
+      <div class="orders-table-wrap">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Network</th><th>Bundle</th><th>Phone</th>
+              <th>Admin Price</th><th>Sold At</th><th>Commission</th><th>Status</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <tr><td colspan="9" style="text-align:center;color:var(--muted);padding:3rem;">No orders yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer>&copy; 2025 Emmary Data Store &nbsp;|&nbsp; Dashboard</footer>
+</div>
+
+<!-- ======== CUSTOMER AGENT PAGE (via link) ======== -->
+<div class="page" id="page-customer">
+  <div class="cust-container">
+    <div class="cust-banner">
+      <h2 id="cust-store-name">Agent Store</h2>
+      <p>Buy data bundles quickly and securely</p>
+    </div>
+
+    <div class="section-title" style="margin-bottom:0.4rem">Data Bundles</div>
+    <div class="section-sub">Select a bundle and enter your phone number to buy</div>
+
+    <div class="network-tabs" id="cust-tabs">
+      <button class="tab-btn active" onclick="switchCustTab('MTN',this)">MTN</button>
+      <button class="tab-btn" onclick="switchCustTab('Telecel',this)">Telecel</button>
+      <button class="tab-btn" onclick="switchCustTab('AirtelTigo',this)">AirtelTigo</button>
+    </div>
+
+    <div id="cust-bundles-list" style="display:flex;flex-direction:column;gap:0.6rem;"></div>
+
+    <div class="sec-divider"></div>
+    <div class="sec-heading">Exam Vouchers</div>
+    <div class="sec-sub">Purchase BECE and WASSCE checker pins</div>
+    <div class="voucher-grid">
+      <div class="voucher-card" onclick="openVoucherBuy('BECE')">
+        <div class="voucher-icon">📋</div>
+        <div class="voucher-title">BECE Checker</div>
+        <div class="voucher-price" id="cust-bece-price">GH₵ 15.00</div>
+        <button class="btn-primary" style="width:100%">Buy</button>
+      </div>
+      <div class="voucher-card" onclick="openVoucherBuy('WASSCE')">
+        <div class="voucher-icon">🎓</div>
+        <div class="voucher-title">WASSCE Checker</div>
+        <div class="voucher-price" id="cust-wassce-price">GH₵ 20.00</div>
+        <button class="btn-primary" style="width:100%">Buy</button>
+      </div>
+    </div>
+
+    <div class="sec-divider"></div>
+    <div class="sec-heading">AFA Registration</div>
+    <div class="sec-sub">Register for the Agriculture for Food and Jobs programme</div>
+    <button class="btn-primary btn-lg" onclick="showPage('afa')">Register for AFA</button>
+  </div>
+  <footer>&copy; 2025 Emmary Data Store &nbsp;|&nbsp; Powered by Emmary Data</footer>
+</div>
+
+<!-- ======== ADMIN PAGE ======== -->
+<div class="page" id="page-admin">
+  <div class="admin-container">
+    <div class="admin-header">
+      <div>
+        <h1>🔐 Admin Panel</h1>
+        <p style="color:var(--muted);margin-top:0.3rem;">Manage all prices, agents, and orders</p>
+      </div>
+      <button class="btn-danger" onclick="adminLogout()">Log Out</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('prices',this)">Bundle Prices</button>
+      <button class="admin-tab" onclick="switchAdminTab('voucher-prices',this)">Voucher & AFA Prices</button>
+      <button class="admin-tab" onclick="switchAdminTab('agents',this)">Agents</button>
+      <button class="admin-tab" onclick="switchAdminTab('all-orders',this)">All Orders</button>
+      <button class="admin-tab" onclick="switchAdminTab('afa-regs',this)">AFA Registrations</button>
+      <button class="admin-tab" onclick="switchAdminTab('credentials',this)">🔑 My Credentials</button>
+    </div>
+
+    <!-- BUNDLE PRICES -->
+    <div class="admin-section active" id="admin-prices">
+      <div class="network-tabs">
+        <button class="tab-btn active" onclick="switchAdminPriceTab('MTN',this)">MTN</button>
+        <button class="tab-btn" onclick="switchAdminPriceTab('Telecel',this)">Telecel</button>
+        <button class="tab-btn" onclick="switchAdminPriceTab('AirtelTigo',this)">AirtelTigo</button>
+      </div>
+      <div class="card-wrap">
+        <table class="admin-table" id="admin-price-table">
+          <thead><tr><th>Bundle</th><th>Validity</th><th>Current Admin Price (GH₵)</th><th>Update</th></tr></thead>
+          <tbody id="admin-price-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- VOUCHER & AFA PRICES -->
+    <div class="admin-section" id="admin-voucher-prices">
+      <div class="card-wrap">
+        <div class="card-head">Voucher & AFA Registration Prices</div>
+        <div style="padding:1.5rem;display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">BECE Checker</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-bece-curr">15</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-bece-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('bece')">Update</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">WASSCE Checker</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-wassce-curr">20</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-wassce-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('wassce')">Update</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">AFA Registration — Customer</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-afa-cust-curr">20</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-afa-cust-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('afa-cust')">Update</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">AFA Registration — Agent</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-afa-agent-curr">17</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-afa-agent-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('afa-agent')">Update</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">Agent Registration Fee</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-agent-reg-curr">50</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-agent-reg-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('agent-reg')">Update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENTS LIST -->
+    <div class="admin-section" id="admin-agents">
+      <!-- Summary bar -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem;">
+        <div class="stat-card green">
+          <div class="stat-label">Total Agents</div>
+          <div class="stat-value" id="admin-agents-count">0</div>
+          <div class="stat-sub">registered</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-label">Total Agent Sales</div>
+          <div class="stat-value" id="admin-agent-total-sales">GH₵ 0</div>
+          <div class="stat-sub">all time</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-label">Total Commissions</div>
+          <div class="stat-value" id="admin-agent-total-comm">GH₵ 0</div>
+          <div class="stat-sub">paid out</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" id="admin-agent-total-orders">0</div>
+          <div class="stat-sub">by agents</div>
+        </div>
+      </div>
+
+      <!-- Search & Filter bar -->
+      <div style="display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center;">
+        <input type="text" id="agent-search" placeholder="🔍  Search by name, email or store…"
+          oninput="filterAgentTable()"
+          style="flex:1;min-width:200px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:9px 14px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;">
+        <select id="agent-sort" onchange="filterAgentTable()"
+          style="background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:9px 12px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="sales-high">Highest sales</option>
+          <option value="orders-high">Most orders</option>
+          <option value="commission-high">Highest commission</option>
+          <option value="name-az">Name A–Z</option>
+        </select>
+      </div>
+
+      <!-- Cards grid -->
+      <div id="agent-cards-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;"></div>
+
+      <!-- Fallback table for small screens -->
+      <div class="card-wrap" style="margin-top:1.5rem;">
+        <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>Full Agent List</span>
+          <span style="font-size:0.75rem;color:var(--muted)">Scroll right on mobile →</span>
+        </div>
+        <div style="overflow:auto;">
+          <table class="admin-table" style="min-width:900px;">
+            <thead><tr>
+              <th>#</th><th>Name</th><th>Email</th><th>Phone</th>
+              <th>Store Name</th><th>Store Link</th>
+              <th>Orders</th><th>Sales</th><th>Commission</th>
+              <th>Reg Fee</th><th>Joined</th><th>Action</th>
+            </tr></thead>
+            <tbody id="admin-agents-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Agent detail modal -->
+      <div id="agent-detail-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:500;align-items:center;justify-content:center;padding:1rem;">
+        <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:560px;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;animation:slideUp 0.25s ease;">
+          <button onclick="closeAgentDetail()" style="position:absolute;top:1rem;right:1rem;background:var(--bg3);border:none;color:var(--muted);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1.1rem;">✕</button>
+          <div id="agent-detail-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL ORDERS -->
+    <div class="admin-section" id="admin-all-orders">
+      <div class="card-wrap">
+        <div class="card-head">All Orders</div>
+        <div style="overflow:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Order ID</th><th>Agent</th><th>Network</th><th>Bundle</th><th>Phone</th><th>Admin Price</th><th>Sold At</th><th>Commission</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFA REGISTRATIONS -->
+    <div class="admin-section" id="admin-afa-regs">
+      <div class="card-wrap">
+        <div class="card-head">AFA Registrations</div>
+        <div style="overflow:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Full Name</th><th>DOB</th><th>Hometown</th><th>Occupation</th><th>Phone</th><th>ID Type</th><th>Card No.</th><th>Fee Paid</th><th>Date</th></tr></thead>
+            <tbody id="admin-afa-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREDENTIALS -->
+    <div class="admin-section" id="admin-credentials">
+      <div class="card-wrap">
+        <div class="card-head">🔑 Change Admin Credentials</div>
+        <div style="padding:1.5rem;max-width:480px;display:flex;flex-direction:column;gap:1.5rem;">
+
+          <div>
+            <div style="font-weight:600;margin-bottom:0.3rem;">Admin Email</div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Current: <span id="admin-curr-email" style="color:var(--accent2)"></span></div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>New Email Address</label>
+              <input type="email" id="new-admin-email" placeholder="newemail@gmail.com">
+            </div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>Current Password (to confirm)</label>
+              <input type="password" id="confirm-pass-for-email" placeholder="Enter current password">
+            </div>
+            <button class="btn-sm" onclick="changeAdminEmail()">Update Email</button>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:1.5rem;">
+            <div style="font-weight:600;margin-bottom:0.3rem;">Admin Password</div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Choose a strong password — minimum 8 characters.</div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>Current Password</label>
+              <input type="password" id="curr-admin-pass" placeholder="Your current password">
+            </div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>New Password</label>
+              <input type="password" id="new-admin-pass" placeholder="At least 8 characters">
+            </div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>Confirm New Password</label>
+              <input type="password" id="new-admin-pass2" placeholder="Repeat new password">
+            </div>
+            <button class="btn-sm" onclick="changeAdminPassword()">Update Password</button>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:1rem;background:rgba(239,68,68,0.06);border-radius:10px;padding:1rem;margin-top:0.5rem;">
+            <div style="font-size:0.8rem;color:var(--danger);font-weight:600;margin-bottom:0.4rem;">⚠️ Important</div>
+            <div style="font-size:0.78rem;color:var(--muted);line-height:1.6;">
+              Your credentials are saved in this browser. If you switch devices or clear browser data, you will need your original credentials (<strong style="color:var(--text)">adonuclifford@gmail.com</strong> / <strong style="color:var(--text)">Emmary@Admin2025</strong>) to log in again on that device. Write down any new password you set.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <footer>&copy; 2025 Emmary Data Store &nbsp;|&nbsp; Admin Panel</footer>
+</div>
+
+<!-- ======== BUY MODAL ======== -->
+<div class="modal-overlay" id="buy-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('buy-modal')">✕</button>
+    <h2 id="modal-title">Buy Bundle</h2>
+    <p class="modal-sub" id="modal-sub">Enter recipient phone number</p>
+    <div class="form-group">
+      <label>Recipient Phone Number (must match selected network)</label>
+      <input type="tel" id="buy-phone" placeholder="e.g. 0244123456" maxlength="10" oninput="validatePhoneNetwork()">
+      <div id="phone-network-warn" style="color:var(--danger);font-size:0.78rem;margin-top:4px;display:none;"></div>
+    </div>
+    <div class="form-group">
+      <label>Payment Network (who pays)</label>
+      <select id="buy-payment">
+        <option value="">Select payment method</option>
+        <option value="MTN">MTN Mobile Money</option>
+        <option value="Telecel">Telecel Cash</option>
+        <option value="AirtelTigo">AirtelTigo Money</option>
+      </select>
+    </div>
+    <div class="order-summary">
+      <div class="order-row"><span class="label">Network</span><span class="val" id="sum-network">—</span></div>
+      <div class="order-row"><span class="label">Bundle</span><span class="val" id="sum-bundle">—</span></div>
+      <div class="order-row"><span class="label">Validity</span><span class="val" id="sum-validity">—</span></div>
+      <div class="order-row total"><span class="label">Total</span><span class="val" id="sum-price">—</span></div>
+    </div>
+    <button class="btn-full btn-buy" onclick="submitOrder()">Confirm & Pay via Paystack</button>
+  </div>
+</div>
+
+<!-- ======== VOUCHER BUY MODAL ======== -->
+<div class="modal-overlay" id="voucher-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('voucher-modal')">✕</button>
+    <h2 id="voucher-modal-title">Buy Voucher</h2>
+    <p class="modal-sub">Enter your details to receive the checker pin</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="voucher-name" placeholder="Your full name">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="voucher-phone" placeholder="0244000000" maxlength="10">
+    </div>
+    <div class="order-summary">
+      <div class="order-row total"><span class="label">Fee</span><span class="val" id="voucher-price-display">—</span></div>
+    </div>
+    <button class="btn-full btn-buy" onclick="submitVoucherPurchase()">Pay via Paystack</button>
+  </div>
+</div>
+
+<!-- ======== AGENT LOGIN / REGISTER OVERLAY ======== -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-card">
+    <button class="modal-close" onclick="closeModal('login-overlay')" style="top:1rem;right:1rem;">✕</button>
+    <h2 id="login-title">Welcome back</h2>
+    <p id="login-sub">Sign in to access your account</p>
+
+    <div id="register-fields" style="display:none;">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="login-name" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Store Name (your page name) *</label>
+        <input type="text" id="login-storename" placeholder="e.g. Kwame Data Hub">
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="login-phone-reg" placeholder="0550000000" maxlength="10">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Gmail Address *</label>
+      <input type="email" id="login-email" placeholder="you@gmail.com">
+    </div>
+    <div class="form-group">
+      <label>Password *</label>
+      <input type="password" id="login-password" placeholder="Create a strong password">
+    </div>
+    <div class="form-group" id="confirm-password-group" style="display:none;">
+      <label>Confirm Password *</label>
+      <input type="password" id="login-password2" placeholder="Repeat your password">
+    </div>
+
+    <div id="agents-count-bar" style="display:none;" class="agents-count">
+      <span>Registered agents</span><strong id="agents-count-val">0 / 100</strong>
+    </div>
+    <div id="reg-pay-notice" style="display:none;" class="pay-notice">
+      💳 A registration fee of GH₵ <strong id="reg-fee-amount">50</strong> is required via Paystack to complete registration.
+    </div>
+
+    <button class="btn-full btn-buy" id="auth-submit-btn" onclick="submitAuth()">Sign In</button>
+
+    <div style="text-align:center;margin-top:1rem;font-size:0.8rem;color:var(--muted);">
+      <span id="auth-toggle-text">Don't have an account?</span>
+      <button onclick="toggleAuthMode()" style="background:none;border:none;color:var(--accent2);cursor:pointer;font-size:0.8rem;margin-left:4px;" id="auth-toggle-btn">Register as Agent</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== ADMIN LOGIN OVERLAY ======== -->
+<div id="admin-login-overlay">
+  <div class="agent-login-card">
+    <button class="modal-close" onclick="document.getElementById('admin-login-overlay').classList.remove('open')" style="top:1rem;right:1rem;">✕</button>
+    <h2 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.3rem;">Admin Access</h2>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Enter admin credentials to continue</p>
+    <div class="form-group">
+      <label>Admin Email</label>
+      <input type="email" id="admin-email-input" placeholder="admin@gmail.com">
+    </div>
+    <div class="form-group">
+      <label>Admin Password</label>
+      <input type="password" id="admin-pass-input" placeholder="••••••••">
+    </div>
+    <button class="btn-full btn-buy" onclick="submitAdminLogin()">Access Admin Panel</button>
+  </div>
+</div>
+
+<!-- ======== TOAST ======== -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title"></div>
+  <p id="toast-msg"></p>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ── CONFIG ──
+const PAYSTACK_KEY = 'pk_live_3834b62ccf92bef87eaa384b31dd9705c295dcfb';
+// Admin credentials — stored in localStorage so admin can change them
+let adminCreds = JSON.parse(localStorage.getItem('df_adminCreds') || JSON.stringify({
+  email: 'adonuclifford@gmail.com',
+  pass:  'Emmary@Admin2025'
+}));
+function getAdminEmail() { return adminCreds.email; }
+function getAdminPass()  { return adminCreds.pass; }
+function saveAdminCreds() { localStorage.setItem('df_adminCreds', JSON.stringify(adminCreds)); }
+const ADMIN_PHONE  = '0550637149';
+const BASE_URL     = window.location.origin + window.location.pathname;
+
+// Network prefix maps for validation
+const NET_PREFIXES = {
+  MTN:        ['024','054','055','059','025'],
+  Telecel:    ['027','057','026','056'],
+  AirtelTigo: ['026','056','027','057','020','050'],
+};
+// Definitive prefix → network map
+const PREFIX_NET = {
+  '024':'MTN','054':'MTN','055':'MTN','059':'MTN','025':'MTN',
+  '027':'Telecel','057':'Telecel',
+  '026':'AirtelTigo','056':'AirtelTigo','020':'AirtelTigo','050':'AirtelTigo',
+};
+
+// ── STATE ──
+let currentUser = null;
+let authMode = 'login';
+let pendingPage = null;
+let currentBuy = {};
+let currentVoucher = '';
+let currentAgentToken = null; // when viewing a customer page
+
+let orders    = JSON.parse(localStorage.getItem('df_orders')    || '[]');
+let agents    = JSON.parse(localStorage.getItem('df_agents')    || '[]');
+let agentPrices = JSON.parse(localStorage.getItem('df_agentPrices') || '{}');
+let afaRegs   = JSON.parse(localStorage.getItem('df_afa')       || '[]');
+
+// Special prices (admin-editable)
+let specialPrices = JSON.parse(localStorage.getItem('df_special') || JSON.stringify({
+  bece: 15, wassce: 20,
+  'afa-cust': 20, 'afa-agent': 17,
+  'agent-reg': 50,
+}));
+
+// Admin bundle prices stored separately so admin can override
+let adminBundlePrices = JSON.parse(localStorage.getItem('df_adminPrices') || '{}');
+
+// Master bundle catalog
+const BUNDLES = {
+  MTN: [
+    {data:'1 GB',  validity:'90 days', price:4.60},
+    {data:'2 GB',  validity:'90 days', price:9.20},
+    {data:'3 GB',  validity:'90 days', price:13.50},
+    {data:'4 GB',  validity:'90 days', price:18.40},
+    {data:'5 GB',  validity:'90 days', price:23.00},
+    {data:'6 GB',  validity:'90 days', price:27.60},
+    {data:'7 GB',  validity:'90 days', price:32.80},
+    {data:'8 GB',  validity:'90 days', price:36.00},
+    {data:'10 GB', validity:'90 days', price:42.50},
+    {data:'12 GB', validity:'90 days', price:61.00},
+    {data:'15 GB', validity:'90 days', price:63.00},
+    {data:'20 GB', validity:'90 days', price:83.00},
+    {data:'25 GB', validity:'90 days', price:103.00},
+    {data:'30 GB', validity:'90 days', price:126.00},
+    {data:'40 GB', validity:'90 days', price:165.00},
+    {data:'50 GB', validity:'90 days', price:208.00},
+    {data:'100 GB',validity:'90 days', price:382.00},
+  ],
+  Telecel: [
+    {data:'5 GB',   validity:'90 days', price:22.00},
+    {data:'8 GB',   validity:'90 days', price:34.00},
+    {data:'10 GB',  validity:'90 days', price:44.00},
+    {data:'12 GB',  validity:'90 days', price:55.00},
+    {data:'15 GB',  validity:'90 days', price:64.00},
+    {data:'20 GB',  validity:'90 days', price:64.00},
+    {data:'25 GB',  validity:'90 days', price:110.00},
+    {data:'30 GB',  validity:'90 days', price:125.00},
+    {data:'40 GB',  validity:'90 days', price:165.60},
+    {data:'50 GB',  validity:'90 days', price:210.00},
+    {data:'100 GB', validity:'90 days', price:373.00},
+    {data:'190 GB', validity:'90 days', price:420.00},
+  ],
+  AirtelTigo: [
+    {data:'2 GB',      validity:'30 days', price:4.80},
+    {data:'5 GB',      validity:'30 days', price:9.50},
+    {data:'10 GB',     validity:'7 days', price:15.00},
+    {data:'20 GB',     validity:'30 days', price:38.00},
+    {data:'130 GB',    validity:'30 days', price:295.00},
+    {data:'130 GB',    validity:'30 days', price:295.00},
+  ],
+};
+
+// ── HELPERS ──
+function getAdminPrice(network, data) {
+  const key = `${network}_${data}`;
+  if (adminBundlePrices[key] !== undefined) return adminBundlePrices[key];
+  const b = BUNDLES[network].find(x => x.data === data);
+  return b ? b.price : 0;
+}
+
+function getAgentSellingPrice(agentEmail, network, data) {
+  const key = `${network}_${data}`;
+  if (agentPrices[agentEmail] && agentPrices[agentEmail][key] !== undefined) {
+    return agentPrices[agentEmail][key];
+  }
+  return getAdminPrice(network, data); // default to admin price
+}
+
+function saveAgentPrices() {
+  localStorage.setItem('df_agentPrices', JSON.stringify(agentPrices));
+}
+
+function saveSpecial() {
+  localStorage.setItem('df_special', JSON.stringify(specialPrices));
+}
+
+function saveAdminBundlePrices() {
+  localStorage.setItem('df_adminPrices', JSON.stringify(adminBundlePrices));
+}
+
+function getNetworkFromPhone(phone) {
+  if (!phone || phone.length < 3) return null;
+  const prefix = phone.substring(0,3);
+  return PREFIX_NET[prefix] || null;
+}
+
+// ── NAV ──
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const pg = document.getElementById('page-' + name);
+  if (pg) pg.classList.add('active');
+  const map = { home:0, vouchers:1, afa:2, 'agent-shop':3, dashboard:4 };
+  const btns = document.querySelectorAll('#main-nav-links .nav-btn');
+  if (map[name] !== undefined && btns[map[name]]) btns[map[name]].classList.add('active');
+  if (name === 'dashboard')   renderDashboard();
+  if (name === 'agent-shop')  renderShopTable('MTN');
+  if (name === 'vouchers')    renderVoucherPrices();
+  if (name === 'afa')         renderAfaFees();
+  window.scrollTo(0,0);
+}
+
+function requireLogin(page) {
+  if (currentUser) { showPage(page); }
+  else { pendingPage = page; openLogin('login'); }
+}
+
+// ── HOME NETWORKS RENDER ──
+function renderHomeNetworks() {
+  const grid = document.getElementById('home-networks-grid');
+  const networks = [
+    { key:'MTN', label:'MTN Ghana', sub:'Best network coverage', logo:'MTN', cls:'mtn-logo', badge:'Popular', badgeCls:'badge-mtn' },
+    { key:'Telecel', label:'Telecel Ghana', sub:'Affordable & reliable', logo:'TCL', cls:'telecel-logo', badge:'Value', badgeCls:'badge-telecel' },
+    { key:'AirtelTigo', label:'AirtelTigo Ghana', sub:'Night bundles & more', logo:'AT', cls:'airteltigo-logo', badge:'Deals', badgeCls:'badge-airteltigo' },
+  ];
+  grid.innerHTML = networks.map(n => `
+    <div class="network-card">
+      <div class="network-header">
+        <div class="network-logo ${n.cls}">${n.logo}</div>
+        <div class="network-info"><h3>${n.label}</h3><p>${n.sub}</p></div>
+        <span class="network-badge ${n.badgeCls}">${n.badge}</span>
+      </div>
+      <div class="bundle-list">
+        ${BUNDLES[n.key].map(b => {
+          const price = getAdminPrice(n.key, b.data);
+          return `<div class="bundle-item" onclick="openBuy('${n.key}','${b.data}','${price}','${b.validity}',false,null)">
+            <div><div class="bundle-data">${b.data}</div><div class="bundle-validity">${b.validity}</div></div>
+            <div class="bundle-price">GH₵ ${price.toFixed(2)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`).join('');
+}
+
+// ── SHOP TABLE (AGENT) ──
+let currentShopNetwork = 'MTN';
+function switchShopTab(network, el) {
+  document.querySelectorAll('#page-agent-shop .tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  currentShopNetwork = network;
+  renderShopTable(network);
+}
+
+function renderShopTable(network) {
+  if (!currentUser) return;
+  const body = document.getElementById('shop-table-body');
+  body.innerHTML = BUNDLES[network].map(b => {
+    const adminPrice = getAdminPrice(network, b.data);
+    const sellPrice  = getAgentSellingPrice(currentUser.email, network, b.data);
+    const commission = (sellPrice - adminPrice).toFixed(2);
+    const key = `${network}_${b.data}`;
+    return `<tr>
+      <td><strong>${b.data}</strong></td>
+      <td style="color:var(--muted)">${b.validity}</td>
+      <td>GH₵ ${adminPrice.toFixed(2)}</td>
+      <td style="color:var(--accent2);font-weight:600">GH₵ ${sellPrice.toFixed(2)}</td>
+      <td style="color:var(--success)">GH₵ ${parseFloat(commission) >= 0 ? commission : '0.00'}</td>
+      <td>
+        <button class="btn-sm" onclick="openEditPrice('${network}','${b.data}')">Edit Price</button>
+        <button class="btn-sm" style="margin-left:4px" onclick="openBuy('${network}','${b.data}','${sellPrice}','${b.validity}',true,'${currentUser.email}')">Buy</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+// ── EDIT AGENT PRICE ──
+function openEditPrice(network, bundleData) {
+  if (!currentUser) return;
+  const adminPrice = getAdminPrice(network, bundleData);
+  const maxPrice   = (adminPrice * 1.50).toFixed(2);
+  const cur        = getAgentSellingPrice(currentUser.email, network, bundleData);
+
+  // Build a nice modal instead of prompt
+  const overlay = document.getElementById('buy-modal');
+  const modal   = overlay.querySelector('.modal');
+  modal.innerHTML = `
+    <button class="modal-close" onclick="closeModal('buy-modal')">✕</button>
+    <h2>Set Selling Price</h2>
+    <p class="modal-sub">${network} — ${bundleData}</p>
+    <div class="order-summary">
+      <div class="order-row"><span class="label">Admin Price (min)</span><span class="val">GH₵ ${adminPrice.toFixed(2)}</span></div>
+      <div class="order-row"><span class="label">Max allowed (+50%)</span><span class="val">GH₵ ${maxPrice}</span></div>
+      <div class="order-row"><span class="label">Current selling price</span><span class="val">GH₵ ${cur.toFixed(2)}</span></div>
+    </div>
+    <div class="form-group">
+      <label>New Selling Price (GH₵)</label>
+      <input type="number" id="new-price-input" value="${cur.toFixed(2)}" step="0.01" min="${adminPrice}" max="${maxPrice}">
+    </div>
+    <button class="btn-full btn-buy" onclick="saveEditedPrice('${network}','${bundleData}',${adminPrice},${maxPrice})">Save Price</button>
+  `;
+  overlay.classList.add('open');
+}
+
+function saveEditedPrice(network, bundleData, adminPrice, maxPrice) {
+  const val = parseFloat(document.getElementById('new-price-input').value);
+  if (isNaN(val)) { showToast('error','Invalid','Please enter a valid price.'); return; }
+  if (val < adminPrice) { showToast('error','Too Low',`Price cannot be less than GH₵ ${adminPrice.toFixed(2)} (admin price).`); return; }
+  if (val > maxPrice)   { showToast('error','Too High',`Price cannot exceed GH₵ ${maxPrice.toFixed(2)} (50% above admin price).`); return; }
+  if (!agentPrices[currentUser.email]) agentPrices[currentUser.email] = {};
+  agentPrices[currentUser.email][`${network}_${bundleData}`] = val;
+  saveAgentPrices();
+  closeModal('buy-modal');
+  // Restore modal HTML
+  resetBuyModal();
+  renderShopTable(currentShopNetwork);
+  showToast('success','Price Updated',`${network} ${bundleData} now sells at GH₵ ${val.toFixed(2)}.`);
+}
+
+function resetBuyModal() {
+  document.querySelector('#buy-modal .modal').innerHTML = `
+    <button class="modal-close" onclick="closeModal('buy-modal')">✕</button>
+    <h2 id="modal-title">Buy Bundle</h2>
+    <p class="modal-sub" id="modal-sub">Enter recipient phone number</p>
+    <div class="form-group">
+      <label>Recipient Phone Number (must match selected network)</label>
+      <input type="tel" id="buy-phone" placeholder="e.g. 0244123456" maxlength="10" oninput="validatePhoneNetwork()">
+      <div id="phone-network-warn" style="color:var(--danger);font-size:0.78rem;margin-top:4px;display:none;"></div>
+    </div>
+    <div class="form-group">
+      <label>Payment Network (who pays)</label>
+      <select id="buy-payment">
+        <option value="">Select payment method</option>
+        <option value="MTN">MTN Mobile Money</option>
+        <option value="Telecel">Telecel Cash</option>
+        <option value="AirtelTigo">AirtelTigo Money</option>
+      </select>
+    </div>
+    <div class="order-summary">
+      <div class="order-row"><span class="label">Network</span><span class="val" id="sum-network">—</span></div>
+      <div class="order-row"><span class="label">Bundle</span><span class="val" id="sum-bundle">—</span></div>
+      <div class="order-row"><span class="label">Validity</span><span class="val" id="sum-validity">—</span></div>
+      <div class="order-row total"><span class="label">Total</span><span class="val" id="sum-price">—</span></div>
+    </div>
+    <button class="btn-full btn-buy" onclick="submitOrder()">Confirm & Pay via Paystack</button>`;
+}
+
+// ── BUY MODAL ──
+// agentEmail: null = home purchase (uses admin price), string = agent's customer store
+function openBuy(network, bundle, price, validity, isAgent, agentEmail) {
+  resetBuyModal();
+  currentBuy = { network, bundle, price: parseFloat(price), validity, isAgent, agentEmail };
+  document.getElementById('modal-title').textContent = `Buy ${bundle} — ${network}`;
+  document.getElementById('modal-sub').textContent = isAgent ? 'Agent purchase — sold at your set price' : 'Enter recipient details';
+  document.getElementById('sum-network').textContent = network;
+  document.getElementById('sum-bundle').textContent = bundle;
+  document.getElementById('sum-validity').textContent = validity;
+  document.getElementById('sum-price').textContent = `GH₵ ${parseFloat(price).toFixed(2)}`;
+  document.getElementById('buy-modal').classList.add('open');
+}
+
+function validatePhoneNetwork() {
+  const phone = document.getElementById('buy-phone').value.trim();
+  const warn  = document.getElementById('phone-network-warn');
+  if (!phone || phone.length < 10) { warn.style.display='none'; return; }
+  const detectedNet = getNetworkFromPhone(phone);
+  const targetNet   = currentBuy.network;
+  if (detectedNet && detectedNet !== targetNet) {
+    warn.textContent = `⚠️ This looks like a ${detectedNet} number. You're buying ${targetNet} data. Please use a ${targetNet} number.`;
+    warn.style.display = 'block';
+  } else {
+    warn.style.display = 'none';
+  }
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function submitOrder() {
+  const phone   = document.getElementById('buy-phone').value.trim();
+  const payment = document.getElementById('buy-payment').value;
+  if (!phone || phone.length < 10) { showToast('error','Invalid Phone','Please enter a valid 10-digit number.'); return; }
+  if (!payment) { showToast('error','Payment Required','Please select a payment method.'); return; }
+
+  // Network mismatch check
+  const detectedNet = getNetworkFromPhone(phone);
+  if (detectedNet && detectedNet !== currentBuy.network) {
+    showToast('error','Wrong Number',`This is a ${detectedNet} number. Please enter a ${currentBuy.network} number to buy ${currentBuy.network} data.`);
+    return;
+  }
+
+  const amountPesewas = Math.round(currentBuy.price * 100);
+  const email = currentUser ? currentUser.email : 'guest@emmary.com';
+
+  PaystackPop.setup({
+    key: PAYSTACK_KEY,
+    email: email,
+    amount: amountPesewas,
+    currency: 'GHS',
+    ref: 'EM' + Date.now(),
+    callback: function(response) {
+      finalizeOrder(phone, payment, response.reference);
+    },
+    onClose: function() {
+      showToast('info','Cancelled','Payment was cancelled.');
+    }
+  }).openIframe();
+}
+
+function finalizeOrder(phone, payment, ref) {
+  const adminPrice = getAdminPrice(currentBuy.network, currentBuy.bundle);
+  const soldAt     = currentBuy.price;
+  const commission = parseFloat((soldAt - adminPrice).toFixed(2));
+  const agentEmail = currentBuy.agentEmail || (currentUser ? currentUser.email : null);
+
+  const orderId = 'EM' + Date.now().toString().slice(-6);
+  const order = {
+    id: orderId,
+    network: currentBuy.network,
+    bundle: currentBuy.bundle,
+    phone, payment,
+    adminPrice, soldAt, commission,
+    agentEmail,
+    status: 'processing',
+    date: new Date().toLocaleString('en-GH'),
+    paystackRef: ref,
+    user: agentEmail || 'guest',
+  };
+  orders.unshift(order);
+  localStorage.setItem('df_orders', JSON.stringify(orders));
+  closeModal('buy-modal');
+  showToast('success','Order Placed!',`#${orderId} is processing. Ref: ${ref}`);
+  setTimeout(() => {
+    const idx = orders.findIndex(o => o.id === orderId);
+    if (idx !== -1) {
+      orders[idx].status = Math.random() > 0.1 ? 'completed' : 'failed';
+      localStorage.setItem('df_orders', JSON.stringify(orders));
+      renderDashboard();
+      showToast('success','Order Updated',`#${orderId} is now ${orders[idx].status}.`);
+    }
+  }, 4000);
+  renderDashboard();
+}
+
+// ── VOUCHERS ──
+function renderVoucherPrices() {
+  document.getElementById('bece-price-display').textContent  = `GH₵ ${specialPrices.bece.toFixed(2)}`;
+  document.getElementById('wassce-price-display').textContent = `GH₵ ${specialPrices.wassce.toFixed(2)}`;
+}
+
+function openVoucherBuy(type) {
+  currentVoucher = type;
+  const price = type === 'BECE' ? specialPrices.bece : specialPrices.wassce;
+  document.getElementById('voucher-modal-title').textContent = `Buy ${type} Checker`;
+  document.getElementById('voucher-price-display').textContent = `GH₵ ${price.toFixed(2)}`;
+  document.getElementById('voucher-name').value  = '';
+  document.getElementById('voucher-phone').value = '';
+  document.getElementById('voucher-modal').classList.add('open');
+}
+
+function submitVoucherPurchase() {
+  const name  = document.getElementById('voucher-name').value.trim();
+  const phone = document.getElementById('voucher-phone').value.trim();
+  if (!name)  { showToast('error','Name Required','Please enter your full name.'); return; }
+  if (!phone || phone.length < 10) { showToast('error','Invalid Phone','Please enter a valid 10-digit phone number.'); return; }
+  const price = currentVoucher === 'BECE' ? specialPrices.bece : specialPrices.wassce;
+  const email = currentUser ? currentUser.email : phone + '@voucher.emmary.com';
+  PaystackPop.setup({
+    key: PAYSTACK_KEY,
+    email,
+    amount: Math.round(price * 100),
+    currency: 'GHS',
+    ref: 'VCH' + Date.now(),
+    callback: function(response) {
+      closeModal('voucher-modal');
+      showToast('success','Voucher Purchased!',`${currentVoucher} checker pin will be sent to ${phone}. Ref: ${response.reference}`);
+    },
+    onClose: () => showToast('info','Cancelled','Payment was cancelled.'),
+  }).openIframe();
+}
+
+// ── AFA REGISTRATION ──
+function renderAfaFees() {
+  document.getElementById('afa-fee-display').textContent = `GH₵ ${specialPrices['afa-cust'].toFixed(2)}`;
+  document.getElementById('afa-agent-fee-display').textContent = specialPrices['afa-agent'];
+  if (document.getElementById('agent-afa-fee')) {
+    document.getElementById('agent-afa-fee').textContent = specialPrices['afa-agent'];
+    document.getElementById('agent-cust-afa-fee').textContent = specialPrices['afa-cust'];
+    document.getElementById('agent-afa-commission').textContent = (specialPrices['afa-cust'] - specialPrices['afa-agent']).toFixed(2);
+  }
+}
+
+function submitAFA() {
+  const fullname   = document.getElementById('afa-fullname').value.trim();
+  const dob        = document.getElementById('afa-dob').value;
+  const hometown   = document.getElementById('afa-hometown').value.trim();
+  const occupation = document.getElementById('afa-occupation').value.trim();
+  const phone      = document.getElementById('afa-phone').value.trim();
+  const idtype     = document.getElementById('afa-idtype').value;
+  const cardnum    = document.getElementById('afa-cardnum').value.trim();
+  if (!fullname||!dob||!hometown||!occupation||!phone||!idtype||!cardnum) {
+    showToast('error','Missing Fields','Please fill in all required fields.'); return;
+  }
+  if (phone.length < 10) { showToast('error','Invalid Phone','Enter a valid 10-digit phone number.'); return; }
+  const isAgent = !!(currentUser && agents.find(a => a.email === currentUser.email));
+  const fee = isAgent ? specialPrices['afa-agent'] : specialPrices['afa-cust'];
+  const email = currentUser ? currentUser.email : phone + '@afa.emmary.com';
+  PaystackPop.setup({
+    key: PAYSTACK_KEY,
+    email,
+    amount: Math.round(fee * 100),
+    currency: 'GHS',
+    ref: 'AFA' + Date.now(),
+    callback: function(response) {
+      const reg = { fullname, dob, hometown, occupation, phone, idtype, cardnum, fee, isAgent, date: new Date().toLocaleString('en-GH'), ref: response.reference };
+      afaRegs.push(reg);
+      localStorage.setItem('df_afa', JSON.stringify(afaRegs));
+      document.getElementById('afa-fullname').value = '';
+      document.getElementById('afa-dob').value = '';
+      document.getElementById('afa-hometown').value = '';
+      document.getElementById('afa-occupation').value = '';
+      document.getElementById('afa-phone').value = '';
+      document.getElementById('afa-idtype').value = '';
+      document.getElementById('afa-cardnum').value = '';
+      showToast('success','AFA Registration Complete!',`${fullname} has been registered. Ref: ${response.reference}`);
+    },
+    onClose: () => showToast('info','Cancelled','Payment was cancelled.'),
+  }).openIframe();
+}
+
+// ── DASHBOARD ──
+function renderDashboard() {
+  const userOrders = currentUser ? orders.filter(o => o.user === currentUser.email) : orders;
+  const completed  = userOrders.filter(o => o.status === 'completed').length;
+  const processing = userOrders.filter(o => o.status === 'processing').length;
+  const failed     = userOrders.filter(o => o.status === 'failed').length;
+  const totalSales = userOrders.reduce((s,o) => s + (o.soldAt||0), 0);
+  const totalComm  = userOrders.reduce((s,o) => s + (o.commission||0), 0);
+
+  document.getElementById('stat-completed').textContent  = completed;
+  document.getElementById('stat-processing').textContent = processing;
+  document.getElementById('stat-failed').textContent     = failed;
+  document.getElementById('stat-total').textContent      = `GH₵ ${totalSales.toFixed(2)}`;
+  document.getElementById('stat-commission').textContent = `GH₵ ${totalComm.toFixed(2)}`;
+  renderOrdersTable(userOrders, 'all');
+}
+
+function renderOrdersTable(data, filter) {
+  const filtered = filter === 'all' ? data : data.filter(o => o.status === filter);
+  const tbody = document.getElementById('orders-tbody');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:3rem;">No orders yet.</td></tr>`;
+    return;
+  }
+  const nc = { MTN:'dot-mtn', Telecel:'dot-telecel', AirtelTigo:'dot-airteltigo' };
+  tbody.innerHTML = filtered.map(o => `
+    <tr>
+      <td style="font-family:monospace;font-size:0.78rem;color:var(--muted)">${o.id}</td>
+      <td><span class="network-dot ${nc[o.network]||''}"></span>${o.network}</td>
+      <td>${o.bundle}</td>
+      <td>${o.phone}</td>
+      <td style="color:var(--muted)">GH₵ ${(o.adminPrice||o.soldAt||0).toFixed(2)}</td>
+      <td style="font-weight:600">GH₵ ${(o.soldAt||0).toFixed(2)}</td>
+      <td style="color:var(--success)">GH₵ ${(o.commission||0).toFixed(2)}</td>
+      <td><span class="status-pill status-${o.status}">${o.status}</span></td>
+      <td style="color:var(--muted);font-size:0.78rem">${o.date}</td>
+    </tr>`).join('');
+}
+
+function filterOrders(status, el) {
+  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const userOrders = currentUser ? orders.filter(o => o.user === currentUser.email) : orders;
+  renderOrdersTable(userOrders, status);
+}
+
+// ── AUTH ──
+function toggleAuthMode() {
+  authMode = authMode === 'login' ? 'register' : 'login';
+  updateAuthUI();
+}
+
+function openLogin(mode) {
+  authMode = mode;
+  updateAuthUI();
+  document.getElementById('login-overlay').classList.add('open');
+}
+
+function updateAuthUI() {
+  const isReg = authMode === 'register';
+  document.getElementById('login-title').textContent   = isReg ? 'Become an Agent' : 'Welcome back';
+  document.getElementById('login-sub').textContent     = isReg ? 'Register and get your own store link' : 'Sign in to your account';
+  document.getElementById('register-fields').style.display     = isReg ? 'block' : 'none';
+  document.getElementById('confirm-password-group').style.display = isReg ? 'block' : 'none';
+  document.getElementById('agents-count-bar').style.display   = isReg ? 'flex' : 'none';
+  document.getElementById('reg-pay-notice').style.display      = isReg ? 'block' : 'none';
+  document.getElementById('agents-count-val').textContent = `${agents.length} / 100`;
+  document.getElementById('reg-fee-amount').textContent = specialPrices['agent-reg'];
+  document.getElementById('auth-submit-btn').textContent  = isReg ? 'Register & Pay' : 'Sign In';
+  document.getElementById('auth-toggle-text').textContent = isReg ? 'Already an agent?' : "Don't have an account?";
+  document.getElementById('auth-toggle-btn').textContent  = isReg ? 'Sign In' : 'Register as Agent';
+}
+
+function submitAuth() {
+  const email    = document.getElementById('login-email').value.trim();
+  const password = document.getElementById('login-password').value;
+  if (!email || !email.includes('@')) { showToast('error','Invalid Email','Please enter a valid Gmail address.'); return; }
+  if (!password || password.length < 6) { showToast('error','Weak Password','Password must be at least 6 characters.'); return; }
+
+  if (authMode === 'register') {
+    const name      = document.getElementById('login-name').value.trim();
+    const storeName = document.getElementById('login-storename').value.trim();
+    const phone     = document.getElementById('login-phone-reg').value.trim();
+    const pass2     = document.getElementById('login-password2').value;
+    if (!name)      { showToast('error','Name Required','Please enter your full name.'); return; }
+    if (!storeName) { showToast('error','Store Name Required','Please enter a name for your store.'); return; }
+    if (password !== pass2) { showToast('error','Password Mismatch','Passwords do not match.'); return; }
+    if (agents.length >= 100) { showToast('error','Slots Full','All 100 agent slots are taken.'); return; }
+    if (agents.find(a => a.email === email)) { showToast('error','Already Registered','This email is already an agent.'); return; }
+
+    // Pay registration fee via Paystack
+    PaystackPop.setup({
+      key: PAYSTACK_KEY,
+      email,
+      amount: Math.round(specialPrices['agent-reg'] * 100),
+      currency: 'GHS',
+      ref: 'AREG' + Date.now(),
+      callback: function(response) {
+        const token     = btoa(email).replace(/=/g,'').substring(0,12);
+        const storeSlug = storeName.toLowerCase().replace(/\s+/g,'-').replace(/[^a-z0-9-]/g,'');
+        const agent = {
+          name, email, phone, storeName, storeSlug, token,
+          passwordHash: btoa(password),
+          joined: new Date().toLocaleDateString('en-GH'),
+          regRef: response.reference,
+        };
+        agents.push(agent);
+        localStorage.setItem('df_agents', JSON.stringify(agents));
+        finishAuth(agent);
+        showToast('success','Agent Registered!',`Welcome ${name}! Your store: ${storeSlug}`);
+      },
+      onClose: () => showToast('info','Cancelled','Registration payment was cancelled.'),
+    }).openIframe();
+
+  } else {
+    // Login
+    const agent = agents.find(a => a.email === email && atob(a.passwordHash||'') === password);
+    if (!agent) { showToast('error','Login Failed','Email or password is incorrect.'); return; }
+    finishAuth(agent);
+  }
+}
+
+function finishAuth(agent) {
+  currentUser = agent;
+  document.getElementById('agent-avatar').textContent       = agent.name.substring(0,2).toUpperCase();
+  document.getElementById('agent-name-display').textContent = agent.name;
+  document.getElementById('agent-email-display').textContent = agent.email;
+  // Set agent link
+  const link = `${BASE_URL}?store=${agent.storeSlug || agent.token}`;
+  document.getElementById('agent-link-val').textContent = link;
+  updateNavForUser();
+  closeModal('login-overlay');
+  renderAfaFees();
+  if (pendingPage) { showPage(pendingPage); pendingPage = null; }
+}
+
+function updateNavForUser() {
+  if (!currentUser) return;
+  const navRight = document.getElementById('nav-right');
+  navRight.innerHTML = `
+    <button class="btn-outline" onclick="openAdminLogin()" style="font-size:0.75rem;padding:6px 12px;">Admin</button>
+    <span style="font-size:0.83rem;color:var(--muted)">Hi, ${currentUser.name.split(' ')[0]}</span>
+    <button class="btn-outline" onclick="logout()">Log out</button>`;
+}
+
+function logout() {
+  currentUser = null;
+  document.getElementById('nav-right').innerHTML = `
+    <button class="btn-outline" onclick="openAdminLogin()" style="font-size:0.75rem;padding:6px 12px;">Admin</button>
+    <button class="btn-outline" onclick="openLogin('login')">Log in</button>
+    <button class="btn-primary" onclick="openLogin('register')">Be an Agent</button>`;
+  showPage('home');
+}
+
+function copyAgentLink() {
+  const link = document.getElementById('agent-link-val').textContent;
+  navigator.clipboard.writeText(link).then(() => showToast('success','Copied!','Store link copied to clipboard.'));
+}
+
+// ── CUSTOMER AGENT STORE (via ?store=slug) ──
+let custAgentData = null;
+let custNetwork = 'MTN';
+
+function loadCustomerStore(slug) {
+  const agent = agents.find(a => a.storeSlug === slug || a.token === slug);
+  if (!agent) {
+    showPage('home');
+    showToast('error','Store Not Found','This store link is not valid.');
+    return;
+  }
+  custAgentData = agent;
+  document.getElementById('cust-store-name').textContent = agent.storeName || agent.name + "'s Store";
+
+  // Hide main nav buy-data link for customers, show customer page
+  showPage('customer');
+  renderCustBundles('MTN');
+  renderCustVoucherPrices();
+}
+
+function switchCustTab(network, el) {
+  document.querySelectorAll('#cust-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  custNetwork = network;
+  renderCustBundles(network);
+}
+
+function renderCustBundles(network) {
+  if (!custAgentData) return;
+  const list = document.getElementById('cust-bundles-list');
+  list.innerHTML = BUNDLES[network].map(b => {
+    const price = getAgentSellingPrice(custAgentData.email, network, b.data);
+    return `<div class="bundle-item" onclick="openBuy('${network}','${b.data}','${price}','${b.validity}',false,'${custAgentData.email}')">
+      <div><div class="bundle-data">${b.data}</div><div class="bundle-validity">${b.validity}</div></div>
+      <div class="bundle-price">GH₵ ${price.toFixed(2)}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderCustVoucherPrices() {
+  if (document.getElementById('cust-bece-price'))
+    document.getElementById('cust-bece-price').textContent  = `GH₵ ${specialPrices.bece.toFixed(2)}`;
+  if (document.getElementById('cust-wassce-price'))
+    document.getElementById('cust-wassce-price').textContent = `GH₵ ${specialPrices.wassce.toFixed(2)}`;
+}
+
+// ── ADMIN ──
+function openAdminLogin() {
+  document.getElementById('admin-login-overlay').classList.add('open');
+  document.getElementById('admin-email-input').value = '';
+  document.getElementById('admin-pass-input').value  = '';
+}
+
+function submitAdminLogin() {
+  const email = document.getElementById('admin-email-input').value.trim();
+  const pass  = document.getElementById('admin-pass-input').value;
+  if (email === getAdminEmail() && pass === getAdminPass()) {
+    document.getElementById('admin-login-overlay').classList.remove('open');
+    showPage('admin');
+    renderAdminPriceTable('MTN');
+    renderAdminSpecialPrices();
+    renderAdminAgents();
+    renderAdminOrders();
+    renderAdminAfa();
+    // Show current credentials in credentials tab
+    const el = document.getElementById('admin-curr-email');
+    if (el) el.textContent = getAdminEmail();
+  } else {
+    showToast('error','Access Denied','Incorrect admin credentials.');
+  }
+}
+
+function adminLogout() {
+  showPage('home');
+}
+
+function switchAdminTab(tab, el) {
+  document.querySelectorAll('.admin-tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('admin-' + tab).classList.add('active');
+}
+
+let adminPriceNetwork = 'MTN';
+function switchAdminPriceTab(network, el) {
+  document.querySelectorAll('#admin-prices .tab-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  adminPriceNetwork = network;
+  renderAdminPriceTable(network);
+}
+
+function renderAdminPriceTable(network) {
+  const tbody = document.getElementById('admin-price-tbody');
+  tbody.innerHTML = BUNDLES[network].map(b => {
+    const cur = getAdminPrice(network, b.data);
+    return `<tr>
+      <td><strong>${b.data}</strong></td>
+      <td style="color:var(--muted)">${b.validity}</td>
+      <td>
+        <div class="price-input-row">
+          <input type="number" id="ap-${network}-${b.data.replace(/\s/g,'_')}" value="${cur.toFixed(2)}" step="0.01" min="0">
+        </div>
+      </td>
+      <td>
+        <button class="btn-sm" onclick="saveAdminBundlePrice('${network}','${b.data}')">Update</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function saveAdminBundlePrice(network, bundleData) {
+  const inputId = `ap-${network}-${bundleData.replace(/\s/g,'_')}`;
+  const val = parseFloat(document.getElementById(inputId).value);
+  if (isNaN(val) || val <= 0) { showToast('error','Invalid','Please enter a valid price.'); return; }
+  adminBundlePrices[`${network}_${bundleData}`] = val;
+  saveAdminBundlePrices();
+  renderHomeNetworks(); // refresh home page bundles
+  showToast('success','Price Updated',`${network} ${bundleData} admin price set to GH₵ ${val.toFixed(2)}.`);
+}
+
+function renderAdminSpecialPrices() {
+  document.getElementById('admin-bece-curr').textContent     = specialPrices.bece;
+  document.getElementById('admin-wassce-curr').textContent   = specialPrices.wassce;
+  document.getElementById('admin-afa-cust-curr').textContent = specialPrices['afa-cust'];
+  document.getElementById('admin-afa-agent-curr').textContent= specialPrices['afa-agent'];
+  document.getElementById('admin-agent-reg-curr').textContent= specialPrices['agent-reg'];
+}
+
+function updateSpecialPrice(type) {
+  const inputMap = {
+    'bece':      'admin-bece-input',
+    'wassce':    'admin-wassce-input',
+    'afa-cust':  'admin-afa-cust-input',
+    'afa-agent': 'admin-afa-agent-input',
+    'agent-reg': 'admin-agent-reg-input',
+  };
+  const val = parseFloat(document.getElementById(inputMap[type]).value);
+  if (isNaN(val) || val <= 0) { showToast('error','Invalid','Please enter a valid price.'); return; }
+  specialPrices[type] = val;
+  saveSpecial();
+  renderAdminSpecialPrices();
+  renderVoucherPrices();
+  renderAfaFees();
+  showToast('success','Updated',`Price updated to GH₵ ${val.toFixed(2)}.`);
+}
+
+// ── AGENT STATS HELPER ──
+function getAgentStats(email) {
+  const agentOrders = orders.filter(o => o.agentEmail === email);
+  const completed   = agentOrders.filter(o => o.status === 'completed');
+  const totalSales  = agentOrders.reduce((s,o) => s + (o.soldAt||0), 0);
+  const totalComm   = agentOrders.reduce((s,o) => s + (o.commission||0), 0);
+  return { total: agentOrders.length, completed: completed.length, totalSales, totalComm };
+}
+
+function renderAdminAgents() {
+  const allStats = agents.map(a => ({ ...a, stats: getAgentStats(a.email) }));
+  const totalSales  = allStats.reduce((s,a) => s + a.stats.totalSales, 0);
+  const totalComm   = allStats.reduce((s,a) => s + a.stats.totalComm, 0);
+  const totalOrders = allStats.reduce((s,a) => s + a.stats.total, 0);
+
+  document.getElementById('admin-agents-count').textContent       = agents.length;
+  document.getElementById('admin-agent-total-sales').textContent  = `GH₵ ${totalSales.toFixed(2)}`;
+  document.getElementById('admin-agent-total-comm').textContent   = `GH₵ ${totalComm.toFixed(2)}`;
+  document.getElementById('admin-agent-total-orders').textContent = totalOrders;
+
+  renderAgentCards(allStats);
+  renderAgentTable(allStats);
+}
+
+function renderAgentCards(allStats) {
+  const grid = document.getElementById('agent-cards-grid');
+  if (!allStats.length) { grid.innerHTML = '<p style="color:var(--muted);grid-column:1/-1;padding:2rem;text-align:center">No agents registered yet.</p>'; return; }
+  const nc = { MTN:'dot-mtn', Telecel:'dot-telecel', AirtelTigo:'dot-airteltigo' };
+  grid.innerHTML = allStats.map((a,i) => {
+    const s = a.stats;
+    const initials = a.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+    const link = `${BASE_URL}?store=${a.storeSlug||a.token}`;
+    const commRate = s.totalSales > 0 ? ((s.totalComm/s.totalSales)*100).toFixed(1) : '0.0';
+    return `<div style="background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.25rem;transition:all 0.2s;cursor:pointer;" onclick="openAgentDetail('${a.email}')" onmouseenter="this.style.borderColor='var(--accent2)'" onmouseleave="this.style.borderColor='var(--border)'">
+      <div style="display:flex;align-items:center;gap:0.9rem;margin-bottom:1rem;">
+        <div style="width:46px;height:46px;border-radius:50%;background:rgba(108,99,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent2);font-size:1rem;flex-shrink:0;">${initials}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-weight:700;font-size:0.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.name}</div>
+          <div style="font-size:0.75rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${a.email}</div>
+        </div>
+        <span style="background:rgba(34,197,94,0.12);color:#4ade80;font-size:0.68rem;font-weight:700;padding:3px 9px;border-radius:100px;flex-shrink:0;">Active</span>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-bottom:1rem;">
+        <div style="background:var(--bg3);border-radius:9px;padding:0.65rem 0.9rem;">
+          <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;">Orders</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;">${s.total}</div>
+          <div style="font-size:0.68rem;color:var(--success);">${s.completed} completed</div>
+        </div>
+        <div style="background:var(--bg3);border-radius:9px;padding:0.65rem 0.9rem;">
+          <div style="font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;">Commission</div>
+          <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.2rem;color:var(--success);">GH₵ ${s.totalComm.toFixed(2)}</div>
+          <div style="font-size:0.68rem;color:var(--muted);">${commRate}% avg margin</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.75rem;">
+        <span style="font-size:0.78rem;color:var(--muted);">Total Sales</span>
+        <span style="font-family:'Syne',sans-serif;font-weight:700;color:var(--accent2);">GH₵ ${s.totalSales.toFixed(2)}</span>
+      </div>
+      <div style="background:var(--bg3);border-radius:8px;padding:0.5rem 0.75rem;display:flex;align-items:center;gap:0.5rem;margin-bottom:0.75rem;">
+        <span style="font-size:0.72rem;color:var(--muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${a.storeName||'Unnamed Store'}</span>
+        <button onclick="event.stopPropagation();copyText('${link}')" style="background:none;border:1px solid var(--border2);color:var(--accent2);padding:3px 9px;border-radius:6px;font-size:0.7rem;cursor:pointer;white-space:nowrap;font-family:'DM Sans',sans-serif;">Copy Link</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-size:0.72rem;color:var(--muted);">📅 Joined ${a.joined||'—'}</span>
+        <div style="display:flex;gap:6px;">
+          <button onclick="event.stopPropagation();openAgentDetail('${a.email}')" class="btn-sm" style="font-size:0.72rem;padding:4px 10px;">View</button>
+          <button onclick="event.stopPropagation();removeAgent('${a.email}')" class="btn-sm-danger" style="font-size:0.72px;padding:4px 10px;">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAgentTable(allStats) {
+  const tbody = document.getElementById('admin-agents-tbody');
+  if (!allStats.length) {
+    tbody.innerHTML = '<tr><td colspan="12" style="color:var(--muted);padding:2rem;text-align:center">No agents yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = allStats.map((a,i) => {
+    const s = a.stats;
+    const link = `${BASE_URL}?store=${a.storeSlug||a.token}`;
+    return `<tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td><strong>${a.name}</strong></td>
+      <td style="font-size:0.8rem">${a.email}</td>
+      <td>${a.phone||'—'}</td>
+      <td>${a.storeName||'—'}</td>
+      <td style="font-size:0.72rem;color:var(--accent2);max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${link}">${link}</td>
+      <td style="text-align:center">${s.total}</td>
+      <td style="color:var(--accent2);font-weight:600">GH₵ ${s.totalSales.toFixed(2)}</td>
+      <td style="color:var(--success);font-weight:600">GH₵ ${s.totalComm.toFixed(2)}</td>
+      <td style="color:var(--muted)">GH₵ ${specialPrices['agent-reg'].toFixed ? specialPrices['agent-reg'].toFixed(2) : specialPrices['agent-reg']}</td>
+      <td style="color:var(--muted);font-size:0.78rem">${a.joined||'—'}</td>
+      <td style="white-space:nowrap;">
+        <button class="btn-sm" onclick="openAgentDetail('${a.email}')" style="font-size:0.75rem;padding:5px 10px;">Details</button>
+        <button class="btn-sm-danger" onclick="removeAgent('${a.email}')" style="font-size:0.75rem;padding:5px 10px;">Remove</button>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function filterAgentTable() {
+  const q    = (document.getElementById('agent-search').value||'').toLowerCase();
+  const sort = document.getElementById('agent-sort').value;
+  let list   = agents.map(a => ({ ...a, stats: getAgentStats(a.email) }));
+  if (q) list = list.filter(a =>
+    a.name.toLowerCase().includes(q) ||
+    a.email.toLowerCase().includes(q) ||
+    (a.storeName||'').toLowerCase().includes(q) ||
+    (a.phone||'').includes(q)
+  );
+  if (sort === 'oldest')          list.sort((a,b) => a.joined > b.joined ? 1 : -1);
+  else if (sort === 'sales-high') list.sort((a,b) => b.stats.totalSales - a.stats.totalSales);
+  else if (sort === 'orders-high')list.sort((a,b) => b.stats.total - a.stats.total);
+  else if (sort === 'commission-high') list.sort((a,b) => b.stats.totalComm - a.stats.totalComm);
+  else if (sort === 'name-az')    list.sort((a,b) => a.name.localeCompare(b.name));
+  renderAgentCards(list);
+  renderAgentTable(list);
+}
+
+function openAgentDetail(email) {
+  const a = agents.find(x => x.email === email);
+  if (!a) return;
+  const s = getAgentStats(email);
+  const agentOrders = orders.filter(o => o.agentEmail === email);
+  const link = `${BASE_URL}?store=${a.storeSlug||a.token}`;
+  const initials = a.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  const commRate = s.totalSales > 0 ? ((s.totalComm/s.totalSales)*100).toFixed(1) : '0.0';
+  const recentOrders = agentOrders.slice(0,5);
+  const nc = { MTN:'dot-mtn', Telecel:'dot-telecel', AirtelTigo:'dot-airteltigo' };
+
+  document.getElementById('agent-detail-content').innerHTML = `
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;">
+      <div style="width:56px;height:56px;border-radius:50%;background:rgba(108,99,255,0.2);display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent2);font-size:1.2rem;flex-shrink:0;">${initials}</div>
+      <div>
+        <h2 style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;margin-bottom:0.1rem;">${a.name}</h2>
+        <div style="color:var(--muted);font-size:0.82rem;">${a.email}</div>
+        <div style="color:var(--muted);font-size:0.8rem;">${a.phone||'No phone'}</div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem;">
+      <div style="background:var(--bg3);border-radius:10px;padding:0.9rem;">
+        <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.4rem;">Total Orders</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;">${s.total}</div>
+        <div style="font-size:0.72rem;color:var(--success);">${s.completed} completed</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:10px;padding:0.9rem;">
+        <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.4rem;">Total Sales</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--accent2);">GH₵ ${s.totalSales.toFixed(2)}</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:10px;padding:0.9rem;">
+        <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.4rem;">Commission Earned</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--success);">GH₵ ${s.totalComm.toFixed(2)}</div>
+        <div style="font-size:0.72rem;color:var(--muted);">${commRate}% avg margin</div>
+      </div>
+      <div style="background:var(--bg3);border-radius:10px;padding:0.9rem;">
+        <div style="font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:0.4rem;">Reg Fee Paid</div>
+        <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;">GH₵ ${specialPrices['agent-reg']}</div>
+        <div style="font-size:0.72rem;color:var(--muted);">Ref: ${a.regRef||'—'}</div>
+      </div>
+    </div>
+
+    <div style="background:var(--bg3);border-radius:10px;padding:0.9rem;margin-bottom:1.25rem;">
+      <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.3rem;">Store</div>
+      <div style="font-weight:600;margin-bottom:0.4rem;">${a.storeName||'Unnamed Store'}</div>
+      <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <span style="font-size:0.75rem;color:var(--accent2);font-family:monospace;word-break:break-all;flex:1;">${link}</span>
+        <button onclick="copyText('${link}')" class="btn-copy">Copy</button>
+      </div>
+    </div>
+
+    <div style="margin-bottom:0.75rem;font-weight:600;font-size:0.88rem;">Recent Orders (last 5)</div>
+    ${recentOrders.length ? `<div style="display:flex;flex-direction:column;gap:0.4rem;">
+      ${recentOrders.map(o => `<div style="background:var(--bg3);border-radius:8px;padding:0.6rem 0.9rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+        <div style="display:flex;align-items:center;gap:0.5rem;">
+          <span class="network-dot ${nc[o.network]||''}"></span>
+          <span style="font-size:0.82rem;font-weight:600;">${o.network} ${o.bundle}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <span style="font-size:0.8rem;color:var(--accent2);">GH₵ ${(o.soldAt||0).toFixed(2)}</span>
+          <span style="font-size:0.78rem;color:var(--success);">+GH₵ ${(o.commission||0).toFixed(2)}</span>
+          <span class="status-pill status-${o.status}">${o.status}</span>
+        </div>
+      </div>`).join('')}
+    </div>` : '<p style="color:var(--muted);font-size:0.82rem;">No orders yet from this agent.</p>'}
+    <div style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border);text-align:right;">
+      <button class="btn-sm-danger" onclick="closeAgentDetail();removeAgent('${a.email}')">Remove Agent</button>
+    </div>`;
+
+  document.getElementById('agent-detail-modal').style.display = 'flex';
+}
+
+function closeAgentDetail() {
+  document.getElementById('agent-detail-modal').style.display = 'none';
+}
+
+// Close detail modal on overlay click
+document.addEventListener('click', function(e) {
+  const modal = document.getElementById('agent-detail-modal');
+  if (e.target === modal) closeAgentDetail();
+});
+
+function copyText(text) {
+  navigator.clipboard.writeText(text).then(() => showToast('success','Copied!','Link copied to clipboard.'));
+}
+
+function removeAgent(email) {
+  if (!confirm('Remove this agent? This cannot be undone.')) return;
+  agents = agents.filter(a => a.email !== email);
+  localStorage.setItem('df_agents', JSON.stringify(agents));
+  closeAgentDetail();
+  renderAdminAgents();
+  showToast('success','Removed','Agent has been removed.');
+}
+
+function renderAdminOrders() {
+  const tbody = document.getElementById('admin-orders-tbody');
+  if (!orders.length) {
+    tbody.innerHTML = '<tr><td colspan="10" style="color:var(--muted);padding:2rem;text-align:center">No orders yet.</td></tr>';
+    return;
+  }
+  const nc = { MTN:'dot-mtn', Telecel:'dot-telecel', AirtelTigo:'dot-airteltigo' };
+  tbody.innerHTML = orders.map(o => `<tr>
+    <td style="font-family:monospace;font-size:0.78rem">${o.id}</td>
+    <td style="font-size:0.78rem">${o.agentEmail||'guest'}</td>
+    <td><span class="network-dot ${nc[o.network]||''}"></span>${o.network}</td>
+    <td>${o.bundle}</td>
+    <td>${o.phone}</td>
+    <td>GH₵ ${(o.adminPrice||0).toFixed(2)}</td>
+    <td>GH₵ ${(o.soldAt||0).toFixed(2)}</td>
+    <td style="color:var(--success)">GH₵ ${(o.commission||0).toFixed(2)}</td>
+    <td><span class="status-pill status-${o.status}">${o.status}</span></td>
+    <td style="color:var(--muted);font-size:0.78rem">${o.date}</td>
+  </tr>`).join('');
+}
+
+function renderAdminAfa() {
+  const tbody = document.getElementById('admin-afa-tbody');
+  if (!afaRegs.length) {
+    tbody.innerHTML = '<tr><td colspan="9" style="color:var(--muted);padding:2rem;text-align:center">No AFA registrations yet.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = afaRegs.map(r => `<tr>
+    <td>${r.fullname}</td>
+    <td>${r.dob}</td>
+    <td>${r.hometown}</td>
+    <td>${r.occupation}</td>
+    <td>${r.phone}</td>
+    <td>${r.idtype}</td>
+    <td>${r.cardnum}</td>
+    <td>GH₵ ${(r.fee||0).toFixed(2)}</td>
+    <td style="color:var(--muted);font-size:0.78rem">${r.date}</td>
+  </tr>`).join('');
+}
+
+
+// ── ADMIN CREDENTIAL MANAGEMENT ──
+function changeAdminEmail() {
+  const newEmail   = document.getElementById('new-admin-email').value.trim();
+  const confirmPass = document.getElementById('confirm-pass-for-email').value;
+  if (!newEmail || !newEmail.includes('@')) {
+    showToast('error','Invalid Email','Please enter a valid email address.'); return;
+  }
+  if (confirmPass !== getAdminPass()) {
+    showToast('error','Wrong Password','Current password is incorrect.'); return;
+  }
+  adminCreds.email = newEmail;
+  saveAdminCreds();
+  document.getElementById('admin-curr-email').textContent = newEmail;
+  document.getElementById('new-admin-email').value = '';
+  document.getElementById('confirm-pass-for-email').value = '';
+  showToast('success','Email Updated',`Admin email changed to ${newEmail}.`);
+}
+
+function changeAdminPassword() {
+  const currPass = document.getElementById('curr-admin-pass').value;
+  const newPass  = document.getElementById('new-admin-pass').value;
+  const newPass2 = document.getElementById('new-admin-pass2').value;
+  if (currPass !== getAdminPass()) {
+    showToast('error','Wrong Password','Your current password is incorrect.'); return;
+  }
+  if (!newPass || newPass.length < 8) {
+    showToast('error','Too Short','New password must be at least 8 characters.'); return;
+  }
+  if (newPass !== newPass2) {
+    showToast('error','Mismatch','New passwords do not match.'); return;
+  }
+  adminCreds.pass = newPass;
+  saveAdminCreds();
+  document.getElementById('curr-admin-pass').value = '';
+  document.getElementById('new-admin-pass').value  = '';
+  document.getElementById('new-admin-pass2').value = '';
+  showToast('success','Password Updated','Admin password has been changed. Use it next time you log in.');
+}
+
+// ── TOAST ──
+function showToast(type, title, msg) {
+  const t = document.getElementById('toast');
+  t.className = `toast toast-${type} show`;
+  document.getElementById('toast-title').textContent = title;
+  document.getElementById('toast-msg').textContent   = msg;
+  setTimeout(() => t.classList.remove('show'), 5000);
+}
+
+// ── CLOSE MODALS ON OVERLAY CLICK ──
+document.getElementById('buy-modal').addEventListener('click', function(e) {
+  if (e.target === this) { closeModal('buy-modal'); resetBuyModal(); }
+});
+document.getElementById('login-overlay').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('login-overlay');
+});
+document.getElementById('voucher-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal('voucher-modal');
+});
+document.getElementById('admin-login-overlay').addEventListener('click', function(e) {
+  if (e.target === this) e.currentTarget.classList.remove('open');
+});
+
+// ── INIT ──
+(function init() {
+  // Check if this is an agent store link
+  const params = new URLSearchParams(window.location.search);
+  const store  = params.get('store');
+  if (store) {
+    loadCustomerStore(store);
+  } else {
+    renderHomeNetworks();
+    renderVoucherPrices();
+    renderAfaFees();
+  }
+})();
+</script>
+</body>
+</html>
