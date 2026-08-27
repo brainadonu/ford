@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emmary Data Store — Buy Data Bundles in Ghana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://js.paystack.co/v1/inline.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Emmary<span>Data</span></div>
+  <div class="nav-links" id="main-nav-links">
+    <button class="nav-btn active" onclick="showPage('home')">Buy Data</button>
+    <button class="nav-btn" onclick="showPage('vouchers')">Vouchers</button>
+    <button class="nav-btn" onclick="showPage('afa')">AFA Reg</button>
+    <button class="nav-btn" onclick="requireLogin('agent-shop')">Agent Shop</button>
+    <button class="nav-btn" onclick="requireLogin('dashboard')">Dashboard</button>
+  </div>
+  <div class="nav-right" id="nav-right">
+    <button class="btn-outline" onclick="openAdminLogin()" style="font-size:0.75rem;padding:6px 12px;">Admin<span class="nav-badge" id="admin-withdraw-badge" style="display:none;">0</span></button>
+    <button class="btn-outline" onclick="openLogin('login')">Log in</button>
+    <button class="btn-primary" onclick="openLogin('register')">Be an Agent</button>
+  </div>
+</nav>
+
+<!-- ======== HOME PAGE ======== -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">⚡ Your One-Stop Data Hub — Anytime, Anywhere</div>
+    <h1>Fast, Affordable, Reliable<br><em>Data Bundles</em> at your doorstep</h1>
+    <p>Get the best data deals on MTN, Telecel, and AirtelTigo. Fast, reliable, and delivered to your phone in seconds.</p>
+    <div class="hero-actions">
+      <button class="btn-primary btn-lg" onclick="document.getElementById('networks-section').scrollIntoView({behavior:'smooth'})">Shop Bundles</button>
+      <button class="btn-outline btn-lg" onclick="openLogin('register')">Become an Agent</button>
+    </div>
+  </div>
+
+  <div class="networks-section" id="networks-section">
+    <div class="section-title">Select a Network</div>
+    <div class="section-sub">Tap any bundle to purchase instantly</div>
+    <div class="networks-grid" id="home-networks-grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+  <footer>&copy;My Emmary Store &nbsp;|&nbsp; Support: 0547959950</footer>
+</div>
+
+<!-- ======== VOUCHERS PAGE ======== -->
+<div class="page" id="page-vouchers">
+  <div class="cust-container">
+    <div class="dash-header">
+      <h1>Exam Vouchers</h1>
+      <p style="color:var(--muted);margin-top:0.3rem;">Purchase BECE and WASSCE result checker pins instantly</p>
+    </div>
+    <div class="voucher-grid">
+      <div class="voucher-card" onclick="openVoucherBuy('BECE')">
+        <div class="voucher-icon">📋</div>
+        <div class="voucher-title">BECE Checker</div>
+        <div class="voucher-sub">Basic Education Certificate Examination result checker pin</div>
+        <div class="voucher-price" id="bece-price-display">GH₵ 15.00</div>
+        <button class="btn-primary" style="width:100%">Buy BECE Checker</button>
+      </div>
+      <div class="voucher-card" onclick="openVoucherBuy('WASSCE')">
+        <div class="voucher-icon">🎓</div>
+        <div class="voucher-title">WASSCE Checker</div>
+        <div class="voucher-sub">West African Senior School Certificate Examination result checker pin</div>
+        <div class="voucher-price" id="wassce-price-display">GH₵ 20.00</div>
+        <button class="btn-primary" style="width:100%">Buy WASSCE Checker</button>
+      </div>
+    </div>
+  </div>
+  <footer>&copy;My Emmary Store &nbsp;|&nbsp; Support: 0547959950</footer>
+</div>
+
+<!-- ======== AFA REGISTRATION PAGE ======== -->
+<div class="page" id="page-afa">
+  <div class="cust-container">
+    <div class="dash-header">
+      <h1>AFA Registration</h1>
+      <p style="color:var(--muted);margin-top:0.3rem;">Register for the Agriculture for Food and Jobs programme</p>
+    </div>
+    <div class="afa-card">
+      <h2>AFA Registration Form</h2>
+      <p>Fill in your details below. A registration fee applies upon submission.</p>
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="afa-fullname" placeholder="Enter your full name">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date of Birth *</label>
+          <input type="date" id="afa-dob">
+        </div>
+        <div class="form-group">
+          <label>Hometown *</label>
+          <input type="text" id="afa-hometown" placeholder="Your hometown">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Occupation *</label>
+        <input type="text" id="afa-occupation" placeholder="e.g. Farmer, Student">
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="afa-phone" placeholder="0244000000" maxlength="10">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>ID Type *</label>
+          <select id="afa-idtype">
+            <option value="">Select ID type</option>
+            <option>Ghana Card</option>
+            <option>Voter's ID</option>
+            <option>Passport</option>
+            <option>SSNIT</option>
+            <option>Driver's License</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Card Number *</label>
+          <input type="text" id="afa-cardnum" placeholder="ID card number">
+        </div>
+      </div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:0.9rem;margin-bottom:1rem;font-size:0.85rem;">
+        <span style="color:var(--muted)">Registration Fee: </span>
+        <strong style="color:var(--accent2)" id="afa-fee-display">GH₵ 20.00</strong>
+      </div>
+      <button class="btn-full btn-buy" onclick="submitAFA()">Register</button>
+    </div>
+  </div>
+  <footer>&copy;My Emmary Store &nbsp;|&nbsp; Support: 0547959950</footer>
+</div>
+
+<!-- ======== AGENT SHOP PAGE ======== -->
+<div class="page" id="page-agent-shop">
+  <div class="shop-container">
+    <div class="shop-header">
+      <h1>Agent Shop</h1>
+      <p>Set your own selling prices and manage your bundles</p>
+    </div>
+
+    <div class="agent-info-bar" id="agent-info-bar">
+      <div class="agent-avatar" id="agent-avatar">AG</div>
+      <div>
+        <div class="agent-name" id="agent-name-display">Agent Name</div>
+        <div class="agent-email" id="agent-email-display">agent@gmail.com</div>
+      </div>
+      <span class="agent-badge">✓ Active Agent</span>
+    </div>
+
+    <div class="agent-link-bar">
+      <span>Your store link:</span>
+      <span class="agent-link-val" id="agent-link-val">—</span>
+      <button class="btn-copy" onclick="copyAgentLink()">Copy Link</button>
+    </div>
+
+    <!-- WALLET / COMMISSION WITHDRAWAL -->
+    <div class="wallet-card">
+      <div>
+        <div class="wallet-label">Available Commission Balance</div>
+        <div class="wallet-balance">GH₵ <span id="agent-wallet-balance">0.00</span></div>
+        <div class="wallet-sub">Earned from completed sales — withdraw anytime</div>
+      </div>
+      <button class="btn-primary" onclick="openWithdrawModal()">Withdraw Commission</button>
+    </div>
+
+    <div class="network-tabs">
+      <button class="tab-btn active" onclick="switchShopTab('MTN',this)">MTN</button>
+      <button class="tab-btn" onclick="switchShopTab('Telecel',this)">Telecel</button>
+      <button class="tab-btn" onclick="switchShopTab('AirtelTigo',this)">AirtelTigo</button>
+    </div>
+
+    <div class="card-wrap">
+      <table class="bundles-table">
+        <thead>
+          <tr>
+            <th>Bundle</th>
+            <th>Validity</th>
+            <th>Your Cost Price</th>
+            <th>Your Selling Price</th>
+            <th>Your Commission</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="shop-table-body"></tbody>
+      </table>
+    </div>
+
+    <!-- AFA & Vouchers for agent -->
+    <div class="sec-divider"></div>
+    <div class="sec-heading">AFA Registration</div>
+    <div class="sec-sub">Register customers for AFA at discounted agent rate</div>
+    <div class="card-wrap" style="padding:1rem 1.5rem;">
+      <p style="font-size:0.88rem;color:var(--muted)">Agent AFA fee: <strong style="color:var(--accent2)">GH₵ <span id="agent-afa-fee">17</span></strong> &nbsp;|&nbsp; Customer fee: GH₵ <span id="agent-cust-afa-fee">20</span> &nbsp;|&nbsp; Commission: <strong style="color:var(--success)">GH₵ <span id="agent-afa-commission">3</span></strong></p>
+      <button class="btn-sm" style="margin-top:1rem" onclick="showPage('afa')">Register a Customer</button>
+    </div>
+
+    <div class="sec-divider"></div>
+    <div class="sec-heading">Vouchers</div>
+    <div class="sec-sub">Help customers purchase exam checker pins</div>
+    <div class="card-wrap" style="padding:1rem 1.5rem;">
+      <p style="font-size:0.88rem;color:var(--muted)">BECE: <strong style="color:var(--accent2)">GH₵ <span id="agent-bece">15</span></strong> &nbsp;|&nbsp; WASSCE: <strong style="color:var(--accent2)">GH₵ <span id="agent-wassce">20</span></strong></p>
+      <button class="btn-sm" style="margin-top:1rem" onclick="showPage('vouchers')">Go to Vouchers</button>
+    </div>
+  </div>
+  <footer>&copy;My Emmary Store &nbsp;|&nbsp; Agent Portal &nbsp;|&nbsp; Support: 0547959950</footer>
+</div>
+
+<!-- ======== DASHBOARD PAGE ======== -->
+<div class="page" id="page-dashboard">
+  <div class="dashboard">
+    <div class="dash-header">
+      <h1>Dashboard</h1>
+      <p style="color:var(--muted);margin-top:0.3rem;">Track your orders, commissions, and transactions</p>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card green">
+        <div class="stat-label">Completed</div>
+        <div class="stat-value" id="stat-completed">0</div>
+        <div class="stat-sub">orders fulfilled</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="stat-label">Processing</div>
+        <div class="stat-value" id="stat-processing">0</div>
+        <div class="stat-sub">in progress</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-label">Failed</div>
+        <div class="stat-value" id="stat-failed">0</div>
+        <div class="stat-sub">needs attention</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Sales</div>
+        <div class="stat-value" id="stat-total">GH₵ 0</div>
+        <div class="stat-sub">all time</div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-label">My Commission</div>
+        <div class="stat-value" id="stat-commission">GH₵ 0</div>
+        <div class="stat-sub">total earned</div>
+      </div>
+    </div>
+
+    <div class="orders-section">
+      <div class="orders-header">
+        <h2>Order History</h2>
+        <div class="filter-tabs">
+          <button class="filter-tab active" onclick="filterOrders('all',this)">All</button>
+          <button class="filter-tab" onclick="filterOrders('processing',this)">Processing</button>
+          <button class="filter-tab" onclick="filterOrders('completed',this)">Completed</button>
+          <button class="filter-tab" onclick="filterOrders('failed',this)">Failed</button>
+        </div>
+      </div>
+      <div class="orders-table-wrap">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th><th>Network</th><th>Bundle</th><th>Phone</th>
+              <th>Admin Price</th><th>Sold At</th><th>Commission</th><th>Status</th><th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="orders-tbody">
+            <tr><td colspan="9" style="text-align:center;color:var(--muted);padding:3rem;">No orders yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <footer>&copy;My Emmary Store &nbsp;|&nbsp; Dashboard</footer>
+</div>
+
+<!-- ======== CUSTOMER AGENT PAGE (via link) ======== -->
+<div class="page" id="page-customer">
+  <div class="cust-container">
+    <div class="cust-banner">
+      <h2 id="cust-store-name">Agent Store</h2>
+      <p>Buy data bundles quickly and securely</p>
+    </div>
+
+    <div class="section-title" style="margin-bottom:0.4rem">Data Bundles</div>
+    <div class="section-sub">Select a bundle and enter your phone number to buy</div>
+
+    <div class="network-tabs" id="cust-tabs">
+      <button class="tab-btn active" onclick="switchCustTab('MTN',this)">MTN</button>
+      <button class="tab-btn" onclick="switchCustTab('Telecel',this)">Telecel</button>
+      <button class="tab-btn" onclick="switchCustTab('AirtelTigo',this)">AirtelTigo</button>
+    </div>
+
+    <div id="cust-bundles-list" style="display:flex;flex-direction:column;gap:0.6rem;"></div>
+
+    <div class="sec-divider"></div>
+    <div class="sec-heading">Exam Vouchers</div>
+    <div class="sec-sub">Purchase BECE and WASSCE checker pins</div>
+    <div class="voucher-grid">
+      <div class="voucher-card" onclick="openVoucherBuy('BECE')">
+        <div class="voucher-icon">📋</div>
+        <div class="voucher-title">BECE Checker</div>
+        <div class="voucher-price" id="cust-bece-price">GH₵ 15.00</div>
+        <button class="btn-primary" style="width:100%">Buy</button>
+      </div>
+      <div class="voucher-card" onclick="openVoucherBuy('WASSCE')">
+        <div class="voucher-icon">🎓</div>
+        <div class="voucher-title">WASSCE Checker</div>
+        <div class="voucher-price" id="cust-wassce-price">GH₵ 20.00</div>
+        <button class="btn-primary" style="width:100%">Buy</button>
+      </div>
+    </div>
+
+    <div class="sec-divider"></div>
+    <div class="sec-heading">AFA Registration</div>
+    <div class="sec-sub">Register for the Agriculture for Food and Jobs programme</div>
+    <button class="btn-primary btn-lg" onclick="showPage('afa')">Register for AFA</button>
+  </div>
+  <footer>&copy;My Emmary Store &nbsp;|&nbsp; Powered by Emmary Data</footer>
+</div>
+
+<!-- ======== ADMIN PAGE ======== -->
+<div class="page" id="page-admin">
+  <div class="admin-container">
+    <div class="admin-header">
+      <div>
+        <h1>🔐 Admin Panel</h1>
+        <p style="color:var(--muted);margin-top:0.3rem;">Manage all prices, agents, and orders</p>
+      </div>
+      <button class="btn-danger" onclick="adminLogout()">Log Out</button>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchAdminTab('prices',this)">Bundle Prices</button>
+      <button class="admin-tab" onclick="switchAdminTab('voucher-prices',this)">Voucher & AFA Prices</button>
+      <button class="admin-tab" onclick="switchAdminTab('agents',this)">Agents</button>
+      <button class="admin-tab" onclick="switchAdminTab('withdrawals',this)">Withdrawals<span class="nav-badge" id="admin-tab-withdraw-badge" style="display:none;">0</span></button>
+      <button class="admin-tab" onclick="switchAdminTab('all-orders',this)">All Orders</button>
+      <button class="admin-tab" onclick="switchAdminTab('afa-regs',this)">AFA Registrations</button>
+      <button class="admin-tab" onclick="switchAdminTab('credentials',this)">🔑 My Credentials</button>
+    </div>
+
+    <!-- BUNDLE PRICES -->
+    <div class="admin-section active" id="admin-prices">
+      <div class="network-tabs">
+        <button class="tab-btn active" onclick="switchAdminPriceTab('MTN',this)">MTN</button>
+        <button class="tab-btn" onclick="switchAdminPriceTab('Telecel',this)">Telecel</button>
+        <button class="tab-btn" onclick="switchAdminPriceTab('AirtelTigo',this)">AirtelTigo</button>
+      </div>
+      <div class="card-wrap">
+        <table class="admin-table" id="admin-price-table">
+          <thead><tr><th>Bundle</th><th>Validity</th><th>Customer Price (GH₵)</th><th>Agent Price (GH₵)</th><th>Update</th></tr></thead>
+          <tbody id="admin-price-tbody"></tbody>
+        </table>
+        <p style="padding:0.9rem 1.25rem;color:var(--muted);font-size:0.8rem;">Customer Price shows on the public home page. Agent Price is the cost agents pay — the difference between what an agent sells for and this Agent Price is their commission.</p>
+      </div>
+    </div>
+
+    <!-- VOUCHER & AFA PRICES -->
+    <div class="admin-section" id="admin-voucher-prices">
+      <div class="card-wrap">
+        <div class="card-head">Voucher & AFA Registration Prices</div>
+        <div style="padding:1.5rem;display:flex;flex-direction:column;gap:1rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">BECE Checker</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-bece-curr">15</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-bece-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('bece')">Update</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">WASSCE Checker</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-wassce-curr">20</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-wassce-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('wassce')">Update</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">AFA Registration — Customer</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-afa-cust-curr">20</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-afa-cust-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('afa-cust')">Update</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">AFA Registration — Agent</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-afa-agent-curr">17</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-afa-agent-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('afa-agent')">Update</button>
+            </div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:1rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+            <div>
+              <div style="font-weight:600;">Agent Registration Fee</div>
+              <div style="font-size:0.8rem;color:var(--muted)">Current: GH₵ <span id="admin-agent-reg-curr">50</span></div>
+            </div>
+            <div class="price-input-row">
+              <input type="number" id="admin-agent-reg-input" placeholder="New price" min="1">
+              <button class="btn-sm" onclick="updateSpecialPrice('agent-reg')">Update</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AGENTS LIST -->
+    <div class="admin-section" id="admin-agents">
+      <!-- Summary bar -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem;">
+        <div class="stat-card green">
+          <div class="stat-label">Total Agents</div>
+          <div class="stat-value" id="admin-agents-count">0</div>
+          <div class="stat-sub">registered</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-label">Total Agent Sales</div>
+          <div class="stat-value" id="admin-agent-total-sales">GH₵ 0</div>
+          <div class="stat-sub">all time</div>
+        </div>
+        <div class="stat-card amber">
+          <div class="stat-label">Total Commissions</div>
+          <div class="stat-value" id="admin-agent-total-comm">GH₵ 0</div>
+          <div class="stat-sub">paid out</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Orders</div>
+          <div class="stat-value" id="admin-agent-total-orders">0</div>
+          <div class="stat-sub">by agents</div>
+        </div>
+      </div>
+
+      <!-- Search & Filter bar -->
+      <div style="display:flex;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap;align-items:center;">
+        <input type="text" id="agent-search" placeholder="🔍  Search by name, email or store…"
+          oninput="filterAgentTable()"
+          style="flex:1;min-width:200px;background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:9px 14px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;">
+        <select id="agent-sort" onchange="filterAgentTable()"
+          style="background:var(--bg3);border:1px solid var(--border2);color:var(--text);padding:9px 12px;border-radius:9px;font-family:'DM Sans',sans-serif;font-size:0.85rem;outline:none;">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="sales-high">Highest sales</option>
+          <option value="orders-high">Most orders</option>
+          <option value="commission-high">Highest commission</option>
+          <option value="name-az">Name A–Z</option>
+        </select>
+      </div>
+
+      <!-- Cards grid -->
+      <div id="agent-cards-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem;"></div>
+
+      <!-- Fallback table for small screens -->
+      <div class="card-wrap" style="margin-top:1.5rem;">
+        <div class="card-head" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>Full Agent List</span>
+          <span style="font-size:0.75rem;color:var(--muted)">Scroll right on mobile →</span>
+        </div>
+        <div style="overflow:auto;">
+          <table class="admin-table" style="min-width:900px;">
+            <thead><tr>
+              <th>#</th><th>Name</th><th>Email</th><th>Phone</th>
+              <th>Store Name</th><th>Store Link</th>
+              <th>Orders</th><th>Sales</th><th>Commission</th><th>Balance</th>
+              <th>Reg Fee</th><th>Joined</th><th>Action</th>
+            </tr></thead>
+            <tbody id="admin-agents-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Agent detail modal -->
+      <div id="agent-detail-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:500;align-items:center;justify-content:center;padding:1rem;">
+        <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:20px;width:100%;max-width:560px;padding:2rem;position:relative;max-height:90vh;overflow-y:auto;animation:slideUp 0.25s ease;">
+          <button onclick="closeAgentDetail()" style="position:absolute;top:1rem;right:1rem;background:var(--bg3);border:none;color:var(--muted);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:1.1rem;">✕</button>
+          <div id="agent-detail-content"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WITHDRAWALS -->
+    <div class="admin-section" id="admin-withdrawals">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;margin-bottom:1.5rem;">
+        <div class="stat-card amber">
+          <div class="stat-label">Pending Requests</div>
+          <div class="stat-value" id="admin-withdraw-pending-count">0</div>
+          <div class="stat-sub">awaiting payout</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-label">Total Paid Out</div>
+          <div class="stat-value" id="admin-withdraw-total-paid">GH₵ 0</div>
+          <div class="stat-sub">all time</div>
+        </div>
+      </div>
+      <div class="card-wrap">
+        <div class="card-head">Withdrawal Requests</div>
+        <div style="overflow:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Agent</th><th>Email</th><th>Amount</th><th>Momo Network</th><th>Momo Number</th><th>Status</th><th>Requested</th><th>Action</th></tr></thead>
+            <tbody id="admin-withdrawals-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALL ORDERS -->
+    <div class="admin-section" id="admin-all-orders">
+      <div class="card-wrap">
+        <div class="card-head">All Orders</div>
+        <div style="overflow:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Order ID</th><th>Agent</th><th>Network</th><th>Bundle</th><th>Phone</th><th>Admin Price</th><th>Sold At</th><th>Commission</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFA REGISTRATIONS -->
+    <div class="admin-section" id="admin-afa-regs">
+      <div class="card-wrap">
+        <div class="card-head">AFA Registrations</div>
+        <div style="overflow:auto;">
+          <table class="admin-table">
+            <thead><tr><th>Full Name</th><th>DOB</th><th>Hometown</th><th>Occupation</th><th>Phone</th><th>ID Type</th><th>Card No.</th><th>Fee Paid</th><th>Date</th></tr></thead>
+            <tbody id="admin-afa-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CREDENTIALS -->
+    <div class="admin-section" id="admin-credentials">
+      <div class="card-wrap">
+        <div class="card-head">🔑 Change Admin Credentials</div>
+        <div style="padding:1.5rem;max-width:480px;display:flex;flex-direction:column;gap:1.5rem;">
+
+          <div>
+            <div style="font-weight:600;margin-bottom:0.3rem;">Admin Email</div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Current: <span id="admin-curr-email" style="color:var(--accent2)"></span></div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>New Email Address</label>
+              <input type="email" id="new-admin-email" placeholder="newemail@gmail.com">
+            </div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>Current Password (to confirm)</label>
+              <input type="password" id="confirm-pass-for-email" placeholder="Enter current password">
+            </div>
+            <button class="btn-sm" onclick="changeAdminEmail()">Update Email</button>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:1.5rem;">
+            <div style="font-weight:600;margin-bottom:0.3rem;">Admin Password</div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-bottom:0.75rem;">Choose a strong password — minimum 8 characters.</div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>Current Password</label>
+              <input type="password" id="curr-admin-pass" placeholder="Your current password">
+            </div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>New Password</label>
+              <input type="password" id="new-admin-pass" placeholder="At least 8 characters">
+            </div>
+            <div class="form-group" style="margin:0 0 0.75rem;">
+              <label>Confirm New Password</label>
+              <input type="password" id="new-admin-pass2" placeholder="Repeat new password">
+            </div>
+            <button class="btn-sm" onclick="changeAdminPassword()">Update Password</button>
+          </div>
+
+          <div style="border-top:1px solid var(--border);padding-top:1rem;background:rgba(239,68,68,0.06);border-radius:10px;padding:1rem;margin-top:0.5rem;">
+            <div style="font-size:0.8rem;color:var(--danger);font-weight:600;margin-bottom:0.4rem;">⚠️ Important</div>
+            <div style="font-size:0.78rem;color:var(--muted);line-height:1.6;">
+              Your credentials are saved in this browser. If you switch devices or clear browser data, you will need your original credentials (<strong style="color:var(--text)">adonuclifford@gmail.com</strong> / <strong style="color:var(--text)">Emmary@Admin2025</strong>) to log in again on that device. Write down any new password you set.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <footer>&copy;My Emmary Store &nbsp;|&nbsp; Admin Panel</footer>
+</div>
+
+<!-- ======== BUY MODAL ======== -->
+<div class="modal-overlay" id="buy-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('buy-modal')">✕</button>
+    <h2 id="modal-title">Buy Bundle</h2>
+    <p class="modal-sub" id="modal-sub">Enter recipient phone number</p>
+    <div class="form-group">
+      <label>Recipient Phone Number (must match selected network)</label>
+      <input type="tel" id="buy-phone" placeholder="e.g. 0244123456" maxlength="10" oninput="validatePhoneNetwork()">
+      <div id="phone-network-warn" style="color:var(--danger);font-size:0.78rem;margin-top:4px;display:none;"></div>
+    </div>
+    <div class="form-group">
+      <label>Payment Network (who pays)</label>
+      <select id="buy-payment">
+        <option value="">Select payment method</option>
+        <option value="MTN">MTN Mobile Money</option>
+        <option value="Telecel">Telecel Cash</option>
+        <option value="AirtelTigo">AirtelTigo Money</option>
+      </select>
+    </div>
+    <div class="order-summary">
+      <div class="order-row"><span class="label">Network</span><span class="val" id="sum-network">—</span></div>
+      <div class="order-row"><span class="label">Bundle</span><span class="val" id="sum-bundle">—</span></div>
+      <div class="order-row"><span class="label">Validity</span><span class="val" id="sum-validity">—</span></div>
+      <div class="order-row total"><span class="label">Total</span><span class="val" id="sum-price">—</span></div>
+    </div>
+    <button class="btn-full btn-buy" onclick="submitOrder()">Confirm & Pay via Paystack</button>
+  </div>
+</div>
+
+<!-- ======== VOUCHER BUY MODAL ======== -->
+<div class="modal-overlay" id="voucher-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('voucher-modal')">✕</button>
+    <h2 id="voucher-modal-title">Buy Voucher</h2>
+    <p class="modal-sub">Enter your details to receive the checker pin</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="voucher-name" placeholder="Your full name">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="voucher-phone" placeholder="0244000000" maxlength="10">
+    </div>
+    <div class="order-summary">
+      <div class="order-row total"><span class="label">Fee</span><span class="val" id="voucher-price-display">—</span></div>
+    </div>
+    <button class="btn-full btn-buy" onclick="submitVoucherPurchase()">Pay via Paystack</button>
+  </div>
+</div>
+
+<!-- ======== WITHDRAW COMMISSION MODAL ======== -->
+<div class="modal-overlay" id="withdraw-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('withdraw-modal')">✕</button>
+    <h2>Withdraw Commission</h2>
+    <p class="modal-sub">Funds are sent to your Mobile Money wallet by the admin</p>
+    <div class="order-summary">
+      <div class="order-row"><span class="label">Available Balance</span><span class="val" id="withdraw-avail-balance">GH₵ 0.00</span></div>
+    </div>
+    <div class="form-group">
+      <label>Amount to Withdraw (GH₵)</label>
+      <input type="number" id="withdraw-amount" step="0.01" min="1">
+    </div>
+    <div class="form-group">
+      <label>Mobile Money Network</label>
+      <select id="withdraw-network">
+        <option value="">Select network</option>
+        <option value="MTN">MTN Mobile Money</option>
+        <option value="Telecel">Telecel Cash</option>
+        <option value="AirtelTigo">AirtelTigo Money</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mobile Money Number</label>
+      <input type="tel" id="withdraw-momo-number" placeholder="e.g. 0244123456" maxlength="10">
+    </div>
+    <button class="btn-full btn-buy" onclick="submitWithdrawal()">Request Withdrawal</button>
+  </div>
+</div>
+
+<!-- ======== AGENT LOGIN / REGISTER OVERLAY ======== -->
+<div class="login-overlay" id="login-overlay">
+  <div class="login-card">
+    <button class="modal-close" onclick="closeModal('login-overlay')" style="top:1rem;right:1rem;">✕</button>
+    <h2 id="login-title">Welcome back</h2>
+    <p id="login-sub">Sign in to access your account</p>
+
+    <div id="register-fields" style="display:none;">
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="login-name" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Store Name (your page name) *</label>
+        <input type="text" id="login-storename" placeholder="e.g. Kwame Data Hub">
+      </div>
+      <div class="form-group">
+        <label>Phone Number *</label>
+        <input type="tel" id="login-phone-reg" placeholder="0550000000" maxlength="10">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Gmail Address *</label>
+      <input type="email" id="login-email" placeholder="you@gmail.com">
+    </div>
+    <div class="form-group">
+      <label>Password *</label>
+      <input type="password" id="login-password" placeholder="Create a strong password">
+    </div>
+    <div class="form-group" id="confirm-password-group" style="display:none;">
+      <label>Confirm Password *</label>
+      <input type="password" id="login-password2" placeholder="Repeat your password">
+    </div>
+
+    <div id="agents-count-bar" style="display:none;" class="agents-count">
+      <span>Registered agents</span><strong id="agents-count-val">0 / 100</strong>
+    </div>
+    <div id="reg-pay-notice" style="display:none;" class="pay-notice">
+      💳 A registration fee of GH₵ <strong id="reg-fee-amount">50</strong> is required via Paystack to complete registration.
+    </div>
+
+    <button class="btn-full btn-buy" id="auth-submit-btn" onclick="submitAuth()">Sign In</button>
+
+    <div style="text-align:center;margin-top:1rem;font-size:0.8rem;color:var(--muted);">
+      <span id="auth-toggle-text">Don't have an account?</span>
+      <button onclick="toggleAuthMode()" style="background:none;border:none;color:var(--accent2);cursor:pointer;font-size:0.8rem;margin-left:4px;" id="auth-toggle-btn">Register as Agent</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======== ADMIN LOGIN OVERLAY ======== -->
+<div id="admin-login-overlay">
+  <div class="agent-login-card">
+    <button class="modal-close" onclick="document.getElementById('admin-login-overlay').classList.remove('open')" style="top:1rem;right:1rem;">✕</button>
+    <h2 style="font-family:'Syne',sans-serif;font-weight:700;margin-bottom:0.3rem;">Admin Access</h2>
+    <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1.5rem;">Enter admin credentials to continue</p>
+    <div class="form-group">
+      <label>Admin Email</label>
+      <input type="email" id="admin-email-input" placeholder="admin@gmail.com">
+    </div>
+    <div class="form-group">
+      <label>Admin Password</label>
+      <input type="password" id="admin-pass-input" placeholder="••••••••">
+    </div>
+    <button class="btn-full btn-buy" onclick="submitAdminLogin()">Access Admin Panel</button>
+  </div>
+</div>
+
+<!-- ======== TOAST ======== -->
+<div class="toast" id="toast">
+  <div class="toast-title" id="toast-title"></div>
+  <p id="toast-msg"></p>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script src="script.js"></script>
+</body>
+</html>
